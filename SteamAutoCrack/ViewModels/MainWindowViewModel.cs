@@ -193,10 +193,18 @@ internal class MainWindowViewModel : INotifyPropertyChanged
 
         set
         {
-            if (value != Config.EMUGameInfoConfigs.SteamWebAPIKey)
+            var normalized = Config.EMUGameInfoConfigs.SteamWebAPIKeyType == SteamWebAPIKeyType.AccessToken
+                ? EMUGameInfoConfig.NormalizeAccessToken(value)
+                : value;
+            if (normalized != Config.EMUGameInfoConfigs.SteamWebAPIKey)
             {
-                Config.EMUGameInfoConfigs.SteamWebAPIKey = value;
+                Config.EMUGameInfoConfigs.SteamWebAPIKey = normalized;
                 NotifyPropertyChanged();
+            }
+            else if (normalized != value)
+            {
+                // Force the TextBox to display the cleaned token even if the stored value did not change.
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SteamWebAPIKey)));
             }
         }
     }
@@ -239,6 +247,15 @@ internal class MainWindowViewModel : INotifyPropertyChanged
             {
                 Config.EMUGameInfoConfigs.SteamWebAPIKeyType = value;
                 NotifyPropertyChanged();
+                if (value == SteamWebAPIKeyType.AccessToken)
+                {
+                    var normalized = EMUGameInfoConfig.NormalizeAccessToken(Config.EMUGameInfoConfigs.SteamWebAPIKey);
+                    if (normalized != Config.EMUGameInfoConfigs.SteamWebAPIKey)
+                    {
+                        Config.EMUGameInfoConfigs.SteamWebAPIKey = normalized;
+                        NotifyPropertyChanged(nameof(SteamWebAPIKey));
+                    }
+                }
             }
         }
     }
@@ -460,20 +477,6 @@ internal class MainWindowViewModel : INotifyPropertyChanged
             if (value != Config.SteamStubUnpackerConfigs.ReCalcChecksum)
             {
                 Config.SteamStubUnpackerConfigs.ReCalcChecksum = value;
-                NotifyPropertyChanged();
-            }
-        }
-    }
-
-    public bool UseExperimentalFeatures
-    {
-        get => Config.SteamStubUnpackerConfigs.UseExperimentalFeatures;
-
-        set
-        {
-            if (value != Config.SteamStubUnpackerConfigs.UseExperimentalFeatures)
-            {
-                Config.SteamStubUnpackerConfigs.UseExperimentalFeatures = value;
                 NotifyPropertyChanged();
             }
         }

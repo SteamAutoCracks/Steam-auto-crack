@@ -1,4 +1,6 @@
-﻿/**
+﻿#nullable disable
+
+/**
  * Steamless - Copyright (c) 2015 - 2024 atom0s [atom0s@live.com]
  *
  * This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
@@ -30,21 +32,13 @@ namespace Steamless.API
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]
     public class SteamlessApiVersionAttribute : Attribute
     {
-        public static readonly Version ApiVersion = new Version(1, 0);
-        
-        /// <summary>
-        /// Default Constructor
-        /// </summary>
-        /// <param name="major"></param>
-        /// <param name="minor"></param>
+        public static readonly Version ApiVersion = new Version(3, 0);
+
         public SteamlessApiVersionAttribute(int major, int minor)
         {
             this.Version = new Version(major, minor);
         }
 
-        /// <summary>
-        /// Gets or sets the API version of this attribute.
-        /// </summary>
         public Version Version { get; internal set; }
     }
 }

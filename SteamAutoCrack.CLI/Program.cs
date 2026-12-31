@@ -24,9 +24,10 @@ internal class Program
             .CreateLogger();
         levelSwitch.MinimumLevel = LogEventLevel.Information;
         var _log = Log.ForContext<Program>();
-        var DebugOption = new Option<bool>(
-            "--debug",
-            "Enable Debug Log.");
+        var DebugOption = new Option<bool>("--debug")
+        {
+            Description = "Enable Debug Log."
+        };
 
         #region crack
 
@@ -64,10 +65,10 @@ internal class Program
 
         #region downloademu
 
-        var ForceDownloadOption = new Option<bool>(
-            "--force",
-            "Force (re)download."
-        );
+        var ForceDownloadOption = new Option<bool>("--force")
+        {
+            Description = "Force (re)download."
+        };
 
         var downloademuCommand = new Command("downloademu", "Download/Update Goldberg Steam emulator.")
         {
@@ -116,9 +117,10 @@ internal class Program
 
         #region createconfig
 
-        var configpathOption = new Option<FileInfo?>(
-            "--path",
-            "Changes default config path.");
+        var configpathOption = new Option<FileInfo?>("--path")
+        {
+            Description = "Changes default config path."
+        };
         var createconfigCommand = new Command("createconfig", "Create Default Config File.")
         {
             configpathOption

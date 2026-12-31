@@ -2,8 +2,9 @@
 using System.Text.Json;
 using Serilog;
 using Steamless.API.Model;
-using Steamless.API.PE32;
+using Steamless.API.PE;
 using Steamless.API.Services;
+using Steamless.Unpacker.Common;
 using Steamless.Unpacker.Variant10.x86;
 
 namespace SteamAutoCrack.Core.Utils;
@@ -48,11 +49,6 @@ public class SteamStubUnpackerConfig
     public bool ReCalcChecksum { get; set; } = false;
 
     /// <summary>
-    ///     Use Experimental Features.
-    /// </summary>
-    public bool UseExperimentalFeatures { get; set; } = false;
-
-    /// <summary>
     ///     Temp steam_settings folder path
     /// </summary>
     public string SteamsettingsPath { get; set; } = Path.Combine(Config.Config.TempPath, "steam_settings");
@@ -93,11 +89,6 @@ public class SteamStubUnpackerConfig
         ///     Recalculates the unpacked file checksum.
         /// </summary>
         public static readonly bool ReCalcChecksum = false;
-
-        /// <summary>
-        ///     Use Experimental Features.
-        /// </summary>
-        public static readonly bool UseExperimentalFeatures = false;
 
         /// <summary>
         ///     Temp steam_settings folder path
@@ -141,8 +132,7 @@ public class SteamStubUnpacker : ISteamStubUnpacker
             KeepBindSection = SteamStubUnpackerConfig.KeepBind,
             ZeroDosStubData = !SteamStubUnpackerConfig.KeepStub,
             DontRealignSections = !SteamStubUnpackerConfig.Realign,
-            RecalculateFileChecksum = SteamStubUnpackerConfig.ReCalcChecksum,
-            UseExperimentalFeatures = SteamStubUnpackerConfig.UseExperimentalFeatures
+            RecalculateFileChecksum = SteamStubUnpackerConfig.ReCalcChecksum
         };
         _SteamAPICheckBypassMode = SteamStubUnpackerConfig.SteamAPICheckBypassMode;
         _SteamAPICheckBypassDLL = SteamStubUnpackerConfig.SteamAPICheckBypassDLL;
@@ -206,10 +196,7 @@ public class SteamStubUnpacker : ISteamStubUnpacker
                 new Main(),
                 new Steamless.Unpacker.Variant20.x86.Main(),
                 new Steamless.Unpacker.Variant21.x86.Main(),
-                new Steamless.Unpacker.Variant30.x86.Main(),
-                new Steamless.Unpacker.Variant30.x64.Main(),
-                new Steamless.Unpacker.Variant31.x86.Main(),
-                new Steamless.Unpacker.Variant31.x64.Main()
+                new Steamless.Unpacker.Variant3x.Main()
             };
             foreach (var plugin in existsteamlessPlugins)
             {
@@ -250,11 +237,19 @@ public class SteamStubUnpacker : ISteamStubUnpacker
             var bSuccess = false;
             var bError = false;
             _log.Information("Unpacking file \"{path}\"...", path);
+            var loadResult = PeImage.Load(path);
+            if (!loadResult.Success || loadResult.Image == null)
+            {
+                _log.Warning("Cannot unpack file \"{path}\": {reason}.", path, loadResult.Message);
+                return;
+            }
+
+            var image = loadResult.Image;
             foreach (var p in steamlessPlugins)
-                if (p.CanProcessFile(path))
+                if (p.CanProcessFile(image))
                 {
                     GC.Collect();
-                    if (await Task.Run(() => p.ProcessFile(path, steamlessOptions)))
+                    if (await Task.Run(() => p.ProcessFile(image, steamlessOptions)))
                     {
                         bSuccess = true;
                         bError = false;
@@ -269,7 +264,7 @@ public class SteamStubUnpacker : ISteamStubUnpacker
                             File.Move(path, Path.ChangeExtension(path, ".exe.bak"));
                         }
 
-                        File.Move(Path.ChangeExtension(path, ".exe.unpacked.exe"), path);
+                        File.Move(UnpackedOutput.PathFor(path), path);
                     }
                     else
                     {
@@ -277,6 +272,8 @@ public class SteamStubUnpacker : ISteamStubUnpacker
                         _log.Warning("Failed to unpack file \"{path}\".(File not Packed/Other Protector)",
                             path);
                     }
+
+                    break;
                 }
 
             if (!bSuccess && !bError)
@@ -365,9 +362,11 @@ public class SteamStubUnpacker : ISteamStubUnpacker
                 if (skipFile)
                     continue;
 
-                var f = new Pe32File(file);
-                f.Parse();
-                if (!f.IsFile64Bit())
+                var loadResult = PeImage.Load(file);
+                if (!loadResult.Success || loadResult.Image == null)
+                    throw new InvalidOperationException($"Failed to parse PE file \"{file}\": {loadResult.Message}.");
+
+                if (!loadResult.Image.Is64Bit)
                     dll = Path.Combine(dllPath, "SteamAPICheckBypass_x32.dll");
                 else
                     dll = Path.Combine(dllPath, "SteamAPICheckBypass.dll");

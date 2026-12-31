@@ -96,7 +96,20 @@ public class SteamAppList
                 try
                 {
                     _log.Information("Updating Steam App list...");
-                    if (Config.Config.EMUGameInfoConfigs.SteamWebAPIKey == string.Empty)
+                    var keyType = Config.Config.EMUGameInfoConfigs.SteamWebAPIKeyType;
+                    var rawKey = Config.Config.EMUGameInfoConfigs.SteamWebAPIKey;
+                    var requestKey = rawKey?.Trim() ?? string.Empty;
+                    if (keyType == SteamWebAPIKeyType.AccessToken)
+                    {
+                        EMUGameInfoConfig.TryNormalizeAccessToken(rawKey, out requestKey, out var wasExtracted,
+                            out var looksLikeJwt);
+                        if (wasExtracted)
+                            _log.Information("Detected steamLoginSecure-style value; extracted Steam Access Token automatically.");
+                        if (!string.IsNullOrEmpty(requestKey) && !looksLikeJwt)
+                            _log.Warning("Steam Access Token does not look like a valid JWT token. Please verify your token.");
+                    }
+
+                    if (string.IsNullOrEmpty(requestKey))
                     {
                         _log.Warning("Steam Web API Key / Access Token not set. Please set it to update Steam App List.");
                         if (!dbExistsWithData) bDisposed = true;
@@ -107,10 +120,7 @@ public class SteamAppList
                     uint lastAppId = 0;
                     var haveMore = false;
                     var allApps = new List<SteamApp>();
-                    var requestKey = Config.Config.EMUGameInfoConfigs.SteamWebAPIKey;
-                    var authParam = Config.Config.EMUGameInfoConfigs.SteamWebAPIKeyType == SteamWebAPIKeyType.AccessToken
-                        ? $"key=&access_token={requestKey}"
-                        : $"key={requestKey}";
+                    var authParam = EMUGameInfoConfig.BuildSteamWebAuthQuery(keyType, requestKey);
 
                     var maxRetries = 3;
 

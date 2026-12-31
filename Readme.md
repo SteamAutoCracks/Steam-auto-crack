@@ -31,7 +31,7 @@ Latest Version 3.0 Using .Net 10.0.
 
 ## Dependencies
 
-* <https://github.com/atom0s/Steamless>
+* <https://github.com/K0oRui/Steamless-KR>
 * <https://github.com/Detanup01/gbe_fork>
 * <https://github.com/SteamAutoCracks/Steam-API-Check-Bypass>
 

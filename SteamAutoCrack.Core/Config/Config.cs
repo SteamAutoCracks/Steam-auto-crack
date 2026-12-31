@@ -20,7 +20,34 @@ public class Config
     public enum Languages
     {
         [Description("English")] en_US,
-        [Description("中文")] zh_CN
+        [Description("简体中文")] zh_CN,
+        [Description("繁體中文")] zh_TW,
+        [Description("العربية")] ar,
+        [Description("Български")] bg_BG,
+        [Description("Čeština")] cs_CZ,
+        [Description("Dansk")] da_DK,
+        [Description("Nederlands")] nl_NL,
+        [Description("Suomi")] fi_FI,
+        [Description("Français")] fr_FR,
+        [Description("Deutsch")] de_DE,
+        [Description("Ελληνικά")] el_GR,
+        [Description("Magyar")] hu_HU,
+        [Description("Italiano")] it_IT,
+        [Description("日本語")] ja_JP,
+        [Description("한국어")] ko_KR,
+        [Description("Norsk")] nb_NO,
+        [Description("Polski")] pl_PL,
+        [Description("Português")] pt_PT,
+        [Description("Português (Brasil)")] pt_BR,
+        [Description("Română")] ro_RO,
+        [Description("Русский")] ru_RU,
+        [Description("Español (España)")] es_ES,
+        [Description("Español (Latinoamérica)")] es_419,
+        [Description("Svenska")] sv_SE,
+        [Description("ไทย")] th_TH,
+        [Description("Türkçe")] tr_TR,
+        [Description("Українська")] uk_UA,
+        [Description("Tiếng Việt")] vi_VN
     }
 
     private static readonly ILogger _log = Log.ForContext<Config>();
@@ -233,7 +260,7 @@ public class Config
                 ProcessConfigs = configs.ProcessConfigs ?? ProcessConfigs;
                 EnableDebugLog = configs.EnableDebugLog;
                 LogToFile = configs.LogToFile;
-                Language = configs.Language;
+                Language = configs.Language ?? GetDefaultLanguage();
                 GitHubToken = !string.IsNullOrWhiteSpace(configs.GitHubToken) ? configs.GitHubToken.Trim() : string.Empty;
             }
 
@@ -250,27 +277,132 @@ public class Config
 
     public static Languages GetDefaultLanguage()
     {
-        var culture = CultureInfo.InstalledUICulture.Name;
-        switch (culture.Substring(0, 2))
+        var culture = CultureInfo.InstalledUICulture;
+        var name = culture.Name;
+
+        if (name.StartsWith("zh-TW", StringComparison.OrdinalIgnoreCase) ||
+            name.StartsWith("zh-HK", StringComparison.OrdinalIgnoreCase) ||
+            name.StartsWith("zh-MO", StringComparison.OrdinalIgnoreCase) ||
+            name.StartsWith("zh-Hant", StringComparison.OrdinalIgnoreCase))
+            return Languages.zh_TW;
+
+        if (name.Equals("pt-BR", StringComparison.OrdinalIgnoreCase) ||
+            name.StartsWith("pt-BR-", StringComparison.OrdinalIgnoreCase))
+            return Languages.pt_BR;
+
+        if (name.StartsWith("es-", StringComparison.OrdinalIgnoreCase) &&
+            !name.StartsWith("es-ES", StringComparison.OrdinalIgnoreCase))
+            return Languages.es_419;
+
+        return culture.TwoLetterISOLanguageName.ToLowerInvariant() switch
         {
-            case "zh":
-                return Languages.zh_CN;
-            default:
-                return Languages.en_US;
-        }
+            "ar" => Languages.ar,
+            "bg" => Languages.bg_BG,
+            "zh" => Languages.zh_CN,
+            "cs" => Languages.cs_CZ,
+            "da" => Languages.da_DK,
+            "nl" => Languages.nl_NL,
+            "fi" => Languages.fi_FI,
+            "fr" => Languages.fr_FR,
+            "de" => Languages.de_DE,
+            "el" => Languages.el_GR,
+            "hu" => Languages.hu_HU,
+            "it" => Languages.it_IT,
+            "ja" => Languages.ja_JP,
+            "ko" => Languages.ko_KR,
+            "nb" or "nn" or "no" => Languages.nb_NO,
+            "pl" => Languages.pl_PL,
+            "pt" => Languages.pt_PT,
+            "ro" => Languages.ro_RO,
+            "ru" => Languages.ru_RU,
+            "es" => Languages.es_ES,
+            "sv" => Languages.sv_SE,
+            "th" => Languages.th_TH,
+            "tr" => Languages.tr_TR,
+            "uk" => Languages.uk_UA,
+            "vi" => Languages.vi_VN,
+            _ => Languages.en_US
+        };
     }
 
-    public static string GetLanguage()
+    public static string GetLanguage() => GetLanguageCode(_language);
+
+    public static string GetLanguageCode(Languages language) => language switch
     {
-        switch (_language)
+        Languages.en_US => "en-US",
+        Languages.zh_CN => "zh-CN",
+        Languages.zh_TW => "zh-TW",
+        Languages.ar => "ar",
+        Languages.bg_BG => "bg-BG",
+        Languages.cs_CZ => "cs-CZ",
+        Languages.da_DK => "da-DK",
+        Languages.nl_NL => "nl-NL",
+        Languages.fi_FI => "fi-FI",
+        Languages.fr_FR => "fr-FR",
+        Languages.de_DE => "de-DE",
+        Languages.el_GR => "el-GR",
+        Languages.hu_HU => "hu-HU",
+        Languages.it_IT => "it-IT",
+        Languages.ja_JP => "ja-JP",
+        Languages.ko_KR => "ko-KR",
+        Languages.nb_NO => "nb-NO",
+        Languages.pl_PL => "pl-PL",
+        Languages.pt_PT => "pt-PT",
+        Languages.pt_BR => "pt-BR",
+        Languages.ro_RO => "ro-RO",
+        Languages.ru_RU => "ru-RU",
+        Languages.es_ES => "es-ES",
+        Languages.es_419 => "es-419",
+        Languages.sv_SE => "sv-SE",
+        Languages.th_TH => "th-TH",
+        Languages.tr_TR => "tr-TR",
+        Languages.uk_UA => "uk-UA",
+        Languages.vi_VN => "vi-VN",
+        _ => "en-US"
+    };
+
+    public static bool TryParseLanguage(string? value, out Languages language)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
         {
-            case Languages.en_US:
-                return "en-US";
-            case Languages.zh_CN:
-                return "zh-CN";
-            default:
-                return "en-US";
+            var trimmed = value.Trim();
+            foreach (var candidate in Enum.GetValues<Languages>())
+            {
+                if (string.Equals(GetLanguageCode(candidate), trimmed, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(candidate.ToString(), trimmed, StringComparison.OrdinalIgnoreCase))
+                {
+                    language = candidate;
+                    return true;
+                }
+            }
         }
+
+        language = default;
+        return false;
+    }
+}
+
+public sealed class NullableLanguageJsonConverter : JsonConverter<Config.Languages?>
+{
+    public override Config.Languages? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    {
+        if (reader.TokenType == JsonTokenType.String)
+        {
+            var str = reader.GetString();
+            return Config.TryParseLanguage(str, out var parsed) ? parsed : null;
+        }
+
+        // Ignore legacy numeric enum values and any invalid tokens so LoadConfig falls back to system language.
+        reader.Skip();
+        return null;
+    }
+
+    public override void Write(Utf8JsonWriter writer, Config.Languages? value, JsonSerializerOptions options)
+    {
+        if (value.HasValue)
+            writer.WriteStringValue(Config.GetLanguageCode(value.Value));
+        else
+            writer.WriteNullValue();
     }
 }
 
@@ -284,7 +416,8 @@ public class Configs
     public ProcessConfigs? ProcessConfigs { get; set; }
     public bool EnableDebugLog { get; set; }
     public bool LogToFile { get; set; }
-    public Config.Languages Language { get; set; }
+    [JsonConverter(typeof(NullableLanguageJsonConverter))]
+    public Config.Languages? Language { get; set; }
 
     /// <summary>
     ///     GitHub API Token for EMUUpdater.
@@ -454,11 +587,6 @@ public class SteamStubUnpackerConfigs
     public bool ReCalcChecksum { get; set; } = DefaultConfig.ReCalcChecksum;
 
     /// <summary>
-    ///     Use Experimental Features.
-    /// </summary>
-    public bool UseExperimentalFeatures { get; set; } = DefaultConfig.UseExperimentalFeatures;
-
-    /// <summary>
     ///     SteamAPICheckBypass Mode
     /// </summary>
     public SteamAPICheckBypassModes SteamAPICheckBypassMode { get; set; } = DefaultConfig.SteamAPICheckBypassMode;
@@ -479,7 +607,6 @@ public class SteamStubUnpackerConfigs
         KeepStub = DefaultConfig.KeepStub;
         Realign = DefaultConfig.Realign;
         ReCalcChecksum = DefaultConfig.ReCalcChecksum;
-        UseExperimentalFeatures = DefaultConfig.UseExperimentalFeatures;
         SteamAPICheckBypassMode = DefaultConfig.SteamAPICheckBypassMode;
         SteamAPICheckBypassDLL = DefaultConfig.SteamAPICheckBypassDLL;
         SteamAPICheckBypassNthTime = DefaultConfig.SteamAPICheckBypassNthTime;
@@ -493,7 +620,6 @@ public class SteamStubUnpackerConfigs
             KeepStub = KeepStub,
             Realign = Realign,
             ReCalcChecksum = ReCalcChecksum,
-            UseExperimentalFeatures = UseExperimentalFeatures,
             SteamAPICheckBypassMode = SteamAPICheckBypassMode,
             SteamAPICheckBypassDLL = SteamAPICheckBypassDLL,
             SteamAPICheckBypassNthTime = SteamAPICheckBypassNthTime

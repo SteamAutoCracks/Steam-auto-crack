@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Giới thiệu</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>Tên tài khoản:</value>
+  </data>
+  <data name="AppIDFinder" xml:space="preserve">
+    <value>Tìm AppID</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Tên ứng dụng:</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="CannotGetAppNameFromInputPath" xml:space="preserve">
+    <value>Không thể lấy tên ứng dụng từ đường dẫn đầu vào.</value>
+  </data>
+  <data name="CheckingAllGoldbergEmulatorFileExistsOrNot" xml:space="preserve">
+    <value>Đang kiểm tra tất cả tệp trình giả lập Goldberg có tồn tại hay không...</value>
+  </data>
+  <data name="ClearLog" xml:space="preserve">
+    <value>Xóa nhật ký</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="CreateCrackReadmeFile" xml:space="preserve">
+    <value>Tạo tệp Readme crack</value>
+  </data>
+  <data name="CurrentGoldbergSteamEmulatorVersion" xml:space="preserve">
+    <value>Phiên bản Goldberg hiện tại: </value>
+  </data>
+  <data name="DisableNetworking" xml:space="preserve">
+    <value>Tắt mạng</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Tải xuống</value>
+  </data>
+  <data name="EmptyAppIDPleaseSelectOneUsingAppIDFinder" xml:space="preserve">
+    <value>AppID trống. Vui lòng chọn một AppID bằng Tìm AppID.</value>
+  </data>
+  <data name="EnableDebugLog" xml:space="preserve">
+    <value>Bật nhật ký gỡ lỗi</value>
+  </data>
+  <data name="EnableOverlay" xml:space="preserve">
+    <value>Bật lớp phủ</value>
+  </data>
+  <data name="ErrorWhenSelectingFile" xml:space="preserve">
+    <value>Lỗi khi chọn tệp:</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Thoát</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Thất bại</value>
+  </data>
+  <data name="FailedToCheckGoldbergEmulator" xml:space="preserve">
+    <value>Không thể kiểm tra trình giả lập Goldberg.</value>
+  </data>
+  <data name="FailedToLoadAppListPleaseRestartSteamAutoCrackToTryAgain" xml:space="preserve">
+    <value>Không thể tải danh sách ứng dụng. Vui lòng điền khóa Steam Web API và cập nhật danh sách ứng dụng Steam trong cài đặt.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Tệp</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Thư mục</value>
+  </data>
+  <data name="ForceDownload" xml:space="preserve">
+    <value>Buộc tải xuống</value>
+  </data>
+  <data name="ForceGenerateForEachSteam__api64Dll" xml:space="preserve">
+    <value>Buộc tạo cho từng steam__api(64).dll</value>
+  </data>
+  <data name="ForceUpdateSteamAppList" xml:space="preserve">
+    <value>Buộc cập nhật danh sách ứng dụng Steam</value>
+  </data>
+  <data name="FuzzySearch" xml:space="preserve">
+    <value>Tìm kiếm gần đúng</value>
+  </data>
+  <data name="GenerateAchievementImages" xml:space="preserve">
+    <value>Tạo ảnh thành tựu</value>
+  </data>
+  <data name="GenerateSteamInterfacesFile" xml:space="preserve">
+    <value>Tạo tệp giao diện Steam</value>
+  </data>
+  <data name="GeneratorAPI" xml:space="preserve">
+    <value>API trình tạo:</value>
+  </data>
+  <data name="GoldbergEmulatorFileIsMissingNDownloadGoldbergEmulator1" xml:space="preserve">
+    <value>Thiếu tệp trình giả lập Goldberg.</value>
+  </data>
+  <data name="GoldbergEmulatorFileIsMissingNDownloadGoldbergEmulator2" xml:space="preserve">
+    <value>Tải xuống trình giả lập Goldberg?</value>
+  </data>
+  <data name="KeepBindSection" xml:space="preserve">
+    <value>Giữ phần .bind</value>
+  </data>
+  <data name="KeepDOSStubData" xml:space="preserve">
+    <value>Giữ dữ liệu DOS Stub</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Ngôn ngữ:</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Mức độ</value>
+  </data>
+  <data name="ListenPort" xml:space="preserve">
+    <value>Cổng lắng nghe:</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Đang tải...</value>
+  </data>
+  <data name="Log" xml:space="preserve">
+    <value>Nhật ký</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Thông báo</value>
+  </data>
+  <data name="OfflineMode" xml:space="preserve">
+    <value>Chế độ ngoại tuyến</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OpenConfigFolder" xml:space="preserve">
+    <value>Mở thư mục cấu hình</value>
+  </data>
+  <data name="OpenExampleConfig" xml:space="preserve">
+    <value>Mở cấu hình mẫu</value>
+  </data>
+  <data name="OrGetSteamAppIDOn" xml:space="preserve">
+    <value>Hoặc lấy Steam AppID tại</value>
+  </data>
+  <data name="OutputLogToFile" xml:space="preserve">
+    <value>Xuất nhật ký ra tệp</value>
+  </data>
+  <data name="OutputPath" xml:space="preserve">
+    <value>Đường dẫn đầu ra:</value>
+  </data>
+  <data name="PackFileWithZipArchive" xml:space="preserve">
+    <value>Đóng gói tệp bằng Zip</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Đường dẫn: </value>
+  </data>
+  <data name="RealignSections" xml:space="preserve">
+    <value>Căn chỉnh lại các phần</value>
+  </data>
+  <data name="RecalculateFileChecksum" xml:space="preserve">
+    <value>Tính lại checksum tệp</value>
+  </data>
+  <data name="RestoreToDefaultConfig" xml:space="preserve">
+    <value>Khôi phục cấu hình mặc định</value>
+  </data>
+  <data name="SaveConfigFile" xml:space="preserve">
+    <value>Lưu tệp cấu hình</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Tìm kiếm</value>
+  </data>
+  <data name="Searching" xml:space="preserve">
+    <value>Đang tìm kiếm...</value>
+  </data>
+  <data name="SelectFolderOrFile" xml:space="preserve">
+    <value>Chọn thư mục hay tệp?</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Nguồn</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Bắt đầu</value>
+  </data>
+  <data name="SteamAppID" xml:space="preserve">
+    <value>Steam AppID:</value>
+  </data>
+  <data name="SteamGameAutomaticCracker" xml:space="preserve">
+    <value>Công cụ crack game Steam tự động</value>
+  </data>
+  <data name="SteamID" xml:space="preserve">
+    <value>Steam ID:</value>
+  </data>
+  <data name="SteamWebAPIKey" xml:space="preserve">
+    <value>Khóa Steam Web API:</value>
+  </data>
+  <data name="SteamWebAPIAccessToken" xml:space="preserve">
+    <value>Mã truy cập Steam Web API:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Cập nhật/Tải xuống</value>
+  </data>
+  <data name="UseCustomBroadcastIP" xml:space="preserve">
+    <value>Dùng IP quảng bá tùy chỉnh:</value>
+  </data>
+  <data name="UseCustomSaveLocation" xml:space="preserve">
+    <value>Dùng vị trí lưu tùy chỉnh:</value>
+  </data>
+  <data name="UseExperimentalVersionGoldbergEmulator" xml:space="preserve">
+    <value>Dùng phiên bản thử nghiệm Goldberg Emulator</value>
+  </data>
+  <data name="UseSteamWebAppList" xml:space="preserve">
+    <value>Dùng danh sách ứng dụng Steam Web</value>
+  </data>
+  <data name="_1GenerateGoldbergSteamEmulatorGameInfo" xml:space="preserve">
+    <value>1. Tạo thông tin game Goldberg Steam Emulator</value>
+  </data>
+  <data name="_2GenerateGoldbergSteamEmulatorConfiguration" xml:space="preserve">
+    <value>2. Tạo cấu hình Goldberg Steam Emulator</value>
+  </data>
+  <data name="_3UnpackSteamStub" xml:space="preserve">
+    <value>3. Giải nén SteamStub</value>
+  </data>
+  <data name="_4ApplyGoldbergSteamEmulator" xml:space="preserve">
+    <value>4. Áp dụng Goldberg Steam Emulator</value>
+  </data>
+  <data name="_5GenerateCrackOnlyFiles" xml:space="preserve">
+    <value>5. Tạo tệp chỉ chứa crack</value>
+  </data>
+  <data name="_6RestoreCrack" xml:space="preserve">
+    <value>6. Khôi phục crack</value>
+  </data>
+  <data name="SteamAPICheckBypassDLL" xml:space="preserve">
+    <value>SteamAPICheckBypass DLL:</value>
+  </data>
+  <data name="NthTime" xml:space="preserve">
+    <value>Lần thứ N:</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Dừng</value>
+  </data>
+  <data name="SteamAPICheckBypassMode" xml:space="preserve">
+    <value>Chế độ SteamAPICheckBypass:</value>
+  </data>
+  <data name="Ticket" xml:space="preserve">
+    <value>Vé:</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Đã tắt</value>
+  </data>
+  <data name="EnableAllTime" xml:space="preserve">
+    <value>Luôn bật</value>
+  </data>
+  <data name="EnableOnlyNthTime" xml:space="preserve">
+    <value>Chỉ bật lần thứ N</value>
+  </data>
+  <data name="EnableOnlyNotNthTime" xml:space="preserve">
+    <value>Chỉ bật khi không phải lần thứ N</value>
+  </data>
+  <data name="GameFiles" xml:space="preserve">
+    <value>Tệp trò chơi</value>
+  </data>
+  <data name="AllFiles" xml:space="preserve">
+    <value>Tất cả tệp</value>
+  </data>
+  <data name="GameName" xml:space="preserve">
+    <value>Tên trò chơi</value>
+  </data>
+  <data name="GoldbergConfigExampleFolderMissing" xml:space="preserve">
+    <value>Thiếu thư mục EXAMPLE cấu hình Goldberg Steam Emulator.</value>
+  </data>
+  <data name="GoldbergConfigFolderNotExist" xml:space="preserve">
+    <value>Thư mục cấu hình Goldberg Steam Emulator không tồn tại.</value>
+  </data>
+</root>

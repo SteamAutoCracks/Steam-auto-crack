@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>حول</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>اسم الحساب:</value>
+  </data>
+  <data name="AppIDFinder" xml:space="preserve">
+    <value>باحث AppID</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>اسم التطبيق:</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="CannotGetAppNameFromInputPath" xml:space="preserve">
+    <value>تعذر الحصول على اسم التطبيق من مسار الإدخال.</value>
+  </data>
+  <data name="CheckingAllGoldbergEmulatorFileExistsOrNot" xml:space="preserve">
+    <value>جارٍ التحقق من وجود ملفات محاكي Goldberg...</value>
+  </data>
+  <data name="ClearLog" xml:space="preserve">
+    <value>مسح السجل</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="CreateCrackReadmeFile" xml:space="preserve">
+    <value>إنشاء ملف Readme للكراك</value>
+  </data>
+  <data name="CurrentGoldbergSteamEmulatorVersion" xml:space="preserve">
+    <value>إصدار Goldberg الحالي: </value>
+  </data>
+  <data name="DisableNetworking" xml:space="preserve">
+    <value>تعطيل الشبكة</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>تنزيل</value>
+  </data>
+  <data name="EmptyAppIDPleaseSelectOneUsingAppIDFinder" xml:space="preserve">
+    <value>AppID فارغ. يرجى اختيار واحد باستخدام باحث AppID.</value>
+  </data>
+  <data name="EnableDebugLog" xml:space="preserve">
+    <value>تفعيل سجل التصحيح</value>
+  </data>
+  <data name="EnableOverlay" xml:space="preserve">
+    <value>تفعيل الواجهة المتراكبة</value>
+  </data>
+  <data name="ErrorWhenSelectingFile" xml:space="preserve">
+    <value>خطأ أثناء اختيار الملف:</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>فشل</value>
+  </data>
+  <data name="FailedToCheckGoldbergEmulator" xml:space="preserve">
+    <value>فشل التحقق من محاكي Goldberg.</value>
+  </data>
+  <data name="FailedToLoadAppListPleaseRestartSteamAutoCrackToTryAgain" xml:space="preserve">
+    <value>فشل تحميل قائمة التطبيقات. يرجى إدخال مفتاح Steam Web API وتحديث القائمة في الإعدادات.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>ملف</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>مجلد</value>
+  </data>
+  <data name="ForceDownload" xml:space="preserve">
+    <value>فرض التنزيل</value>
+  </data>
+  <data name="ForceGenerateForEachSteam__api64Dll" xml:space="preserve">
+    <value>فرض الإنشاء لكل steam__api(64).dll</value>
+  </data>
+  <data name="ForceUpdateSteamAppList" xml:space="preserve">
+    <value>فرض تحديث قائمة تطبيقات Steam</value>
+  </data>
+  <data name="FuzzySearch" xml:space="preserve">
+    <value>بحث تقريبي</value>
+  </data>
+  <data name="GenerateAchievementImages" xml:space="preserve">
+    <value>إنشاء صور الإنجازات</value>
+  </data>
+  <data name="GenerateSteamInterfacesFile" xml:space="preserve">
+    <value>إنشاء ملف Steam Interfaces</value>
+  </data>
+  <data name="GeneratorAPI" xml:space="preserve">
+    <value>API المنشئ:</value>
+  </data>
+  <data name="GoldbergEmulatorFileIsMissingNDownloadGoldbergEmulator1" xml:space="preserve">
+    <value>ملف محاكي Goldberg مفقود.</value>
+  </data>
+  <data name="GoldbergEmulatorFileIsMissingNDownloadGoldbergEmulator2" xml:space="preserve">
+    <value>تنزيل محاكي Goldberg؟</value>
+  </data>
+  <data name="KeepBindSection" xml:space="preserve">
+    <value>الاحتفاظ بقسم .bind</value>
+  </data>
+  <data name="KeepDOSStubData" xml:space="preserve">
+    <value>الاحتفاظ ببيانات DOS Stub</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>اللغة:</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>المستوى</value>
+  </data>
+  <data name="ListenPort" xml:space="preserve">
+    <value>منفذ الاستماع:</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>جارٍ التحميل...</value>
+  </data>
+  <data name="Log" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="OfflineMode" xml:space="preserve">
+    <value>وضع عدم الاتصال</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="OpenConfigFolder" xml:space="preserve">
+    <value>فتح مجلد الإعدادات</value>
+  </data>
+  <data name="OpenExampleConfig" xml:space="preserve">
+    <value>فتح الإعدادات النموذجية</value>
+  </data>
+  <data name="OrGetSteamAppIDOn" xml:space="preserve">
+    <value>أو احصل على Steam AppID من</value>
+  </data>
+  <data name="OutputLogToFile" xml:space="preserve">
+    <value>حفظ السجل في ملف</value>
+  </data>
+  <data name="OutputPath" xml:space="preserve">
+    <value>مسار الإخراج:</value>
+  </data>
+  <data name="PackFileWithZipArchive" xml:space="preserve">
+    <value>ضغط الملف بأرشيف Zip</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>المسار: </value>
+  </data>
+  <data name="RealignSections" xml:space="preserve">
+    <value>إعادة محاذاة الأقسام</value>
+  </data>
+  <data name="RecalculateFileChecksum" xml:space="preserve">
+    <value>إعادة حساب المجموع الاختباري للملف</value>
+  </data>
+  <data name="RestoreToDefaultConfig" xml:space="preserve">
+    <value>استعادة الإعدادات الافتراضية</value>
+  </data>
+  <data name="SaveConfigFile" xml:space="preserve">
+    <value>حفظ ملف الإعدادات</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>بحث</value>
+  </data>
+  <data name="Searching" xml:space="preserve">
+    <value>جارٍ البحث...</value>
+  </data>
+  <data name="SelectFolderOrFile" xml:space="preserve">
+    <value>اختيار مجلد أم ملف؟</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>المصدر</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>بدء</value>
+  </data>
+  <data name="SteamAppID" xml:space="preserve">
+    <value>Steam AppID:</value>
+  </data>
+  <data name="SteamGameAutomaticCracker" xml:space="preserve">
+    <value>كراك ألعاب Steam التلقائي</value>
+  </data>
+  <data name="SteamID" xml:space="preserve">
+    <value>Steam ID:</value>
+  </data>
+  <data name="SteamWebAPIKey" xml:space="preserve">
+    <value>مفتاح Steam Web API:</value>
+  </data>
+  <data name="SteamWebAPIAccessToken" xml:space="preserve">
+    <value>رمز وصول Steam Web API:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>تحديث/تنزيل</value>
+  </data>
+  <data name="UseCustomBroadcastIP" xml:space="preserve">
+    <value>استخدام عنوان بث IP مخصص:</value>
+  </data>
+  <data name="UseCustomSaveLocation" xml:space="preserve">
+    <value>استخدام مسار حفظ مخصص:</value>
+  </data>
+  <data name="UseExperimentalVersionGoldbergEmulator" xml:space="preserve">
+    <value>استخدام الإصدار التجريبي لمحاكي Goldberg</value>
+  </data>
+  <data name="UseSteamWebAppList" xml:space="preserve">
+    <value>استخدام قائمة تطبيقات Steam Web</value>
+  </data>
+  <data name="_1GenerateGoldbergSteamEmulatorGameInfo" xml:space="preserve">
+    <value>1. إنشاء معلومات لعبة Goldberg Steam Emulator</value>
+  </data>
+  <data name="_2GenerateGoldbergSteamEmulatorConfiguration" xml:space="preserve">
+    <value>2. إنشاء إعدادات Goldberg Steam Emulator</value>
+  </data>
+  <data name="_3UnpackSteamStub" xml:space="preserve">
+    <value>3. فك حزمة SteamStub</value>
+  </data>
+  <data name="_4ApplyGoldbergSteamEmulator" xml:space="preserve">
+    <value>4. تطبيق Goldberg Steam Emulator</value>
+  </data>
+  <data name="_5GenerateCrackOnlyFiles" xml:space="preserve">
+    <value>5. إنشاء ملفات الكراك فقط</value>
+  </data>
+  <data name="_6RestoreCrack" xml:space="preserve">
+    <value>6. استعادة الكراك</value>
+  </data>
+  <data name="SteamAPICheckBypassDLL" xml:space="preserve">
+    <value>ملف DLL لـ SteamAPICheckBypass:</value>
+  </data>
+  <data name="NthTime" xml:space="preserve">
+    <value>المرة رقم N:</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="SteamAPICheckBypassMode" xml:space="preserve">
+    <value>وضع SteamAPICheckBypass:</value>
+  </data>
+  <data name="Ticket" xml:space="preserve">
+    <value>التذكرة:</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
+  <data name="EnableAllTime" xml:space="preserve">
+    <value>تفعيل دائماً</value>
+  </data>
+  <data name="EnableOnlyNthTime" xml:space="preserve">
+    <value>تفعيل في المرة N فقط</value>
+  </data>
+  <data name="EnableOnlyNotNthTime" xml:space="preserve">
+    <value>تفعيل في غير المرة N</value>
+  </data>
+  <data name="GameFiles" xml:space="preserve">
+    <value>ملفات اللعبة</value>
+  </data>
+  <data name="AllFiles" xml:space="preserve">
+    <value>كل الملفات</value>
+  </data>
+  <data name="GameName" xml:space="preserve">
+    <value>اسم اللعبة</value>
+  </data>
+  <data name="GoldbergConfigExampleFolderMissing" xml:space="preserve">
+    <value>مجلد أمثلة إعدادات Goldberg Steam Emulator مفقود.</value>
+  </data>
+  <data name="GoldbergConfigFolderNotExist" xml:space="preserve">
+    <value>مجلد إعدادات Goldberg Steam Emulator غير موجود.</value>
+  </data>
+</root>

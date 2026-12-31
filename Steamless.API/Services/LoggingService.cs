@@ -1,4 +1,6 @@
-﻿/**
+﻿#nullable disable
+
+/**
  * Steamless - Copyright (c) 2015 - 2024 atom0s [atom0s@live.com]
  *
  * This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
@@ -26,38 +28,20 @@
 namespace Steamless.API.Services
 {
     using Events;
-    using System;
 
+    public delegate void AddLogMessageEventHandler(object sender, LogMessageEventArgs e);
+
+    /// <summary>
+    /// Carries log lines from the plugins to whichever host is listening. The sender is the
+    /// plugin, or null for a host message.
+    /// </summary>
     public class LoggingService
     {
-        /// <summary>
-        /// Adds a log message to the logging pane of Steamless.
-        /// </summary>
-        public event SteamlessEvents.AddLogMessageEventHandler AddLogMessage;
+        public event AddLogMessageEventHandler AddLogMessage;
 
-        /// <summary>
-        /// Clears the logging pane of Steamless.
-        /// </summary>
-        public event SteamlessEvents.ClearLogMessagesEventHandler ClearLogMessages;
-
-        /// <summary>
-        /// Invokes the AddLogMessage event to add a log message to Steamless.
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         public virtual void OnAddLogMessage(object sender, LogMessageEventArgs e)
         {
             this.AddLogMessage?.Invoke(sender, e);
-        }
-
-        /// <summary>
-        /// Invokes the ClearLogMessages event to remove all current log messages from Steamless.
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
-        public virtual void OnClearLogMessages(object sender, EventArgs e)
-        {
-            this.ClearLogMessages?.Invoke(sender, e);
         }
     }
 }

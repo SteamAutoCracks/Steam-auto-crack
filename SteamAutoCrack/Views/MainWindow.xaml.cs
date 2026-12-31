@@ -209,6 +209,9 @@ public partial class MainWindow
         viewModel.StartBtnString = Properties.Resources.Start;
         Config.OnLanguageChanged += newLanguage =>
         {
+            var culture = CultureInfo.CreateSpecificCulture(Config.GetLanguage());
+            Thread.CurrentThread.CurrentUICulture = culture;
+            Properties.Resources.Culture = culture;
             I18NExtension.Culture = new CultureInfo(Config.GetLanguage());
             viewModel.StartBtnString = Properties.Resources.Start;
         };
@@ -363,8 +366,8 @@ public partial class MainWindow
             {
                 var selector = new OpenFileDialog();
                 selector.Multiselect = false;
-                selector.Filter = "Game Files|*.exe;steam_api.dll;steam_api64.dll" +
-                                  "|All Files|*.*";
+                selector.Filter = $"{Properties.Resources.GameFiles}|*.exe;steam_api.dll;steam_api64.dll" +
+                                  $"|{Properties.Resources.AllFiles}|*.*";
                 if (selector.ShowDialog() == true) viewModel.InputPath = selector.FileName;
             }
         }
@@ -591,7 +594,7 @@ public partial class MainWindow
             if (Directory.Exists(Path.Combine(Config.GoldbergPath, "steam_settings.EXAMPLE")))
                 Process.Start("explorer.exe", Path.Combine(Config.GoldbergPath, "steam_settings.EXAMPLE"));
             else
-                _log.Error("Goldberg Steam Emulator Config EXAMPLE folder missing.");
+                _log.Error(Properties.Resources.GoldbergConfigExampleFolderMissing);
             e.Handled = true;
         }
         catch (Exception ex)
@@ -605,7 +608,7 @@ public partial class MainWindow
         if (Directory.Exists(Config.EMUConfigPath))
             Process.Start("explorer.exe", Config.EMUConfigPath);
         else
-            _log.Information("Goldberg Steam Emulator Config EXAMPLE folder not exist.");
+            _log.Information(Properties.Resources.GoldbergConfigFolderNotExist);
         e.Handled = true;
     }
 

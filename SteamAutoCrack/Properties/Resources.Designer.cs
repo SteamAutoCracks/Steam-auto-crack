@@ -763,15 +763,6 @@ namespace SteamAutoCrack.Properties {
         }
         
         /// <summary>
-        ///   查找类似 Use Experimental Features 的本地化字符串。
-        /// </summary>
-        public static string UseExperimentalFeatures {
-            get {
-                return ResourceManager.GetString("UseExperimentalFeatures", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 Use Experimental version Goldberg Emulator 的本地化字符串。
         /// </summary>
         public static string UseExperimentalVersionGoldbergEmulator {
@@ -822,6 +813,51 @@ namespace SteamAutoCrack.Properties {
         public static string EnableOnlyNotNthTime {
             get {
                 return ResourceManager.GetString("EnableOnlyNotNthTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game Files 的本地化字符串。
+        /// </summary>
+        public static string GameFiles {
+            get {
+                return ResourceManager.GetString("GameFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 All Files 的本地化字符串。
+        /// </summary>
+        public static string AllFiles {
+            get {
+                return ResourceManager.GetString("AllFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Game Name 的本地化字符串。
+        /// </summary>
+        public static string GameName {
+            get {
+                return ResourceManager.GetString("GameName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Goldberg Steam Emulator Config EXAMPLE folder missing. 的本地化字符串。
+        /// </summary>
+        public static string GoldbergConfigExampleFolderMissing {
+            get {
+                return ResourceManager.GetString("GoldbergConfigExampleFolderMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   查找类似 Goldberg Steam Emulator config folder does not exist. 的本地化字符串。
+        /// </summary>
+        public static string GoldbergConfigFolderNotExist {
+            get {
+                return ResourceManager.GetString("GoldbergConfigFolderNotExist", resourceCulture);
             }
         }
     }

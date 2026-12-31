@@ -124,11 +124,10 @@
                 <CheckBox x:Name="Unpack" Content="{I18N {x:Static steamAutoCrack:LangKeys._3UnpackSteamStub}}" Margin="5,0,0,0" IsChecked="{Binding Unpack}"/>
                 <Grid x:Name="UnpackGrid" Height="125" Width="535" VerticalAlignment="Top" Margin="0,0,0,0">
                     <Border BorderBrush="Black" BorderThickness="1"/>
-                    <CheckBox x:Name="KeepBind" Content="{I18N {x:Static steamAutoCrack:LangKeys.KeepBindSection}}" HorizontalAlignment="Left" Margin="5,0,0,0" VerticalAlignment="Top" IsChecked="{Binding KeepBind}"/>
-                    <CheckBox x:Name="KeepStub" Content="{I18N {x:Static steamAutoCrack:LangKeys.KeepDOSStubData}}" HorizontalAlignment="Left" Margin="5,25,0,0" VerticalAlignment="Top" IsChecked="{Binding KeepStub}"/>
-                    <CheckBox x:Name="Realign" Content="{I18N {x:Static steamAutoCrack:LangKeys.RealignSections}}" HorizontalAlignment="Left" Margin="360,0,0,0" VerticalAlignment="Top" IsChecked="{Binding Realign}"/>
-                    <CheckBox x:Name="ReCalcChecksum" Content="{I18N {x:Static steamAutoCrack:LangKeys.RecalculateFileChecksum}}" HorizontalAlignment="Left" Margin="175,25,0,0" VerticalAlignment="Top" IsChecked="{Binding ReCalcChecksum}"/>
-                    <CheckBox x:Name="UseExperimentalFeatures" Content="{I18N {x:Static steamAutoCrack:LangKeys.UseExperimentalFeatures}}" HorizontalAlignment="Left" Margin="175,0,0,0" VerticalAlignment="Top" IsChecked="{Binding UseExperimentalFeatures}"/>
+                    <CheckBox x:Name="KeepBind" Content="{I18N {x:Static steamAutoCrack:LangKeys.KeepBindSection}}" HorizontalAlignment="Left" Margin="5,5,0,0" VerticalAlignment="Top" IsChecked="{Binding KeepBind}"/>
+                    <CheckBox x:Name="KeepStub" Content="{I18N {x:Static steamAutoCrack:LangKeys.KeepDOSStubData}}" HorizontalAlignment="Left" Margin="5,30,0,0" VerticalAlignment="Top" IsChecked="{Binding KeepStub}"/>
+                    <CheckBox x:Name="Realign" Content="{I18N {x:Static steamAutoCrack:LangKeys.RealignSections}}" HorizontalAlignment="Left" Margin="215,5,0,0" VerticalAlignment="Top" IsChecked="{Binding Realign}"/>
+                    <CheckBox x:Name="ReCalcChecksum" Content="{I18N {x:Static steamAutoCrack:LangKeys.RecalculateFileChecksum}}" HorizontalAlignment="Left" Margin="215,30,0,0" VerticalAlignment="Top" IsChecked="{Binding ReCalcChecksum}"/>
                     <TextBlock HorizontalAlignment="Left" Margin="10,62,0,0" TextWrapping="Wrap" Text="{I18N {x:Static steamAutoCrack:LangKeys.SteamAPICheckBypassMode}}" VerticalAlignment="Top"/>
                     <ComboBox x:Name="SteamAPICheckBypassMode" HorizontalAlignment="Left" Margin="182,55,0,0" VerticalAlignment="Top" Width="150" SelectedValue="{Binding SteamAPICheckBypassMode}" SelectedValuePath="Tag" SelectionChanged="SteamAPICheckBypassMode_SelectionChanged">
                         <ComboBoxItem Tag="{x:Static coreUtils:SteamStubUnpackerConfig+SteamAPICheckBypassModes.Disabled}" Content="{I18N {x:Static steamAutoCrack:LangKeys.Disabled}}"/>

@@ -73,6 +73,119 @@ public class EMUGameInfoConfig
         AppID = appID;
     }
 
+    public static string NormalizeAccessToken(string? rawToken)
+    {
+        TryNormalizeAccessToken(rawToken, out var normalized, out _, out _);
+        return normalized;
+    }
+
+    public static bool TryNormalizeAccessToken(
+        string? rawToken,
+        out string normalized,
+        out bool wasExtracted,
+        out bool looksLikeJwt)
+    {
+        wasExtracted = false;
+        if (string.IsNullOrWhiteSpace(rawToken))
+        {
+            normalized = string.Empty;
+            looksLikeJwt = false;
+            return false;
+        }
+
+        var token = rawToken.Trim().Trim('"', '\'');
+
+        // Handle full cookie snippet: steamLoginSecure=<value>; other=...
+        const string cookiePrefix = "steamLoginSecure=";
+        var cookieIdx = token.IndexOf(cookiePrefix, StringComparison.OrdinalIgnoreCase);
+        if (cookieIdx >= 0)
+        {
+            token = token[(cookieIdx + cookiePrefix.Length)..];
+            wasExtracted = true;
+        }
+
+        var semicolonIdx = token.IndexOf(';');
+        if (semicolonIdx >= 0)
+        {
+            token = token[..semicolonIdx];
+            wasExtracted = true;
+        }
+
+        token = token.Trim().Trim('"', '\'');
+
+        // Handle query snippet: access_token=<value>&...
+        const string queryPrefix = "access_token=";
+        if (token.StartsWith(queryPrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            token = token[queryPrefix.Length..];
+            var ampIdx = token.IndexOf('&');
+            if (ampIdx >= 0) token = token[..ampIdx];
+            token = token.Trim().Trim('"', '\'');
+            wasExtracted = true;
+        }
+
+        // Handle Steam cookie value format: <steamid>||<jwt> or <steamid>%7C%7C<jwt>
+        var encodedSepIdx = token.LastIndexOf("%7C%7C", StringComparison.OrdinalIgnoreCase);
+        var plainSepIdx = token.LastIndexOf("||", StringComparison.Ordinal);
+
+        if (encodedSepIdx >= 0 && encodedSepIdx >= plainSepIdx)
+        {
+            token = token[(encodedSepIdx + "%7C%7C".Length)..].Trim();
+            wasExtracted = true;
+        }
+        else if (plainSepIdx >= 0)
+        {
+            token = token[(plainSepIdx + "||".Length)..].Trim();
+            wasExtracted = true;
+        }
+
+        normalized = token;
+        looksLikeJwt = IsLikelyJwt(normalized);
+        return normalized != rawToken;
+    }
+
+    public static string BuildSteamWebAuthQuery(SteamWebAPIKeyType keyType, string? rawValue)
+    {
+        if (keyType == SteamWebAPIKeyType.AccessToken)
+        {
+            var token = NormalizeAccessToken(rawValue);
+            return $"key=&access_token={Uri.EscapeDataString(token)}";
+        }
+
+        var apiKey = rawValue?.Trim() ?? string.Empty;
+        return $"key={Uri.EscapeDataString(apiKey)}";
+    }
+
+    private static bool IsLikelyJwt(string token)
+    {
+        if (string.IsNullOrEmpty(token) || !token.StartsWith("ey", StringComparison.Ordinal))
+            return false;
+
+        var parts = token.Split('.');
+        if (parts.Length != 3)
+            return false;
+
+        foreach (var part in parts)
+        {
+            if (part.Length == 0)
+                return false;
+
+            foreach (var c in part)
+            {
+                var isBase64Url =
+                    (c >= 'A' && c <= 'Z') ||
+                    (c >= 'a' && c <= 'z') ||
+                    (c >= '0' && c <= '9') ||
+                    c == '-' ||
+                    c == '_';
+                if (!isBase64Url)
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
     public static class DefaultConfig
     {
         public static GeneratorGameInfoAPI GameInfoAPI = GeneratorGameInfoAPI.GeneratorSteamClient;
@@ -151,6 +264,36 @@ internal abstract class Generator
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) " +
         "Chrome/87.0.4280.88 Safari/537.36";
 
+    private const string GetGameAchievementsUrl =
+        "https://api.steampowered.com/IPlayerService/GetGameAchievements/v1/";
+
+    private const int AchievementLanguageConcurrency = 4;
+    private const int AchievementImageDownloadConcurrency = 6;
+    private const int AchievementApiMaxAttempts = 3;
+
+    private static readonly string[] SteamImageCdnBaseUrls =
+    [
+        "https://shared.fastly.steamstatic.com/community_assets/images/apps/",
+        "https://shared.cloudflare.steamstatic.com/community_assets/images/apps/",
+        "https://shared.akamai.steamstatic.com/community_assets/images/apps/",
+        "https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/",
+        "https://cdn.fastly.steamstatic.com/steamcommunity/public/images/apps/",
+        "https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/",
+        "https://cdn.akamai.steamstatic.com/steamcommunity/public/images/apps/"
+    ];
+
+    private static readonly HttpClient SharedHttpClient = CreateSharedHttpClient();
+
+    private static HttpClient CreateSharedHttpClient()
+    {
+        var client = new HttpClient
+        {
+            Timeout = TimeSpan.FromSeconds(15)
+        };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
+        return client;
+    }
+
     protected readonly ILogger _log;
     protected readonly uint AppID;
     protected readonly string ConfigPath;
@@ -164,16 +307,27 @@ internal abstract class Generator
     private DateTime LastWebRequestTime;
 
     protected string SteamWebAuthQuery =>
-        SteamWebAPIKeyType == SteamWebAPIKeyType.AccessToken
-            ? $"key=&access_token={SteamWebAPIKey}"
-            : $"key={SteamWebAPIKey}";
+        BuildSteamWebAuthQuery(SteamWebAPIKeyType, SteamWebAPIKey);
 
     public Generator(EMUGameInfoConfig GameInfoConfig)
     {
         _log = Log.ForContext<EMUGameInfo>();
         Ini.Config.AllowHashForComments(true);
-        SteamWebAPIKey = GameInfoConfig.SteamWebAPIKey;
         SteamWebAPIKeyType = GameInfoConfig.SteamWebAPIKeyType;
+        if (SteamWebAPIKeyType == SteamWebAPIKeyType.AccessToken)
+        {
+            TryNormalizeAccessToken(GameInfoConfig.SteamWebAPIKey, out var normalizedToken, out var wasExtracted,
+                out var looksLikeJwt);
+            SteamWebAPIKey = normalizedToken;
+            if (wasExtracted)
+                _log.Information("Detected steamLoginSecure-style value; extracted Steam Access Token automatically.");
+            if (!string.IsNullOrEmpty(SteamWebAPIKey) && !looksLikeJwt)
+                _log.Warning("Steam Access Token does not look like a valid JWT token. Please verify your token.");
+        }
+        else
+        {
+            SteamWebAPIKey = GameInfoConfig.SteamWebAPIKey?.Trim() ?? string.Empty;
+        }
         ConfigPath = GameInfoConfig.ConfigPath;
         AppID = GameInfoConfig.AppID;
         GenerateImages = GameInfoConfig.GenerateImages;
@@ -507,6 +661,390 @@ internal abstract class Generator
         }
     }
 
+    private async Task<string> SelectBestSteamImageCdnBaseUrlAsync(string sampleFileName,
+        CancellationToken cancellationToken = default)
+    {
+        using var probeCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        probeCts.CancelAfter(TimeSpan.FromSeconds(3));
+
+        var probeTasks = SteamImageCdnBaseUrls.Select(async baseUrl =>
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            try
+            {
+                using var request = new HttpRequestMessage(HttpMethod.Head,
+                    new Uri($"{baseUrl}{AppID}/{sampleFileName}", UriKind.Absolute));
+                using var response = await SharedHttpClient.SendAsync(request,
+                    HttpCompletionOption.ResponseHeadersRead, probeCts.Token).ConfigureAwait(false);
+                if (response.IsSuccessStatusCode)
+                    return (BaseUrl: baseUrl, ElapsedMs: sw.ElapsedMilliseconds, Success: true);
+            }
+            catch
+            {
+                // Ignored: other CDN nodes may respond faster or succeed.
+            }
+
+            return (BaseUrl: baseUrl, ElapsedMs: sw.ElapsedMilliseconds, Success: false);
+        }).ToList();
+
+        while (probeTasks.Count > 0)
+        {
+            var finished = await Task.WhenAny(probeTasks).ConfigureAwait(false);
+            probeTasks.Remove(finished);
+            var result = await finished.ConfigureAwait(false);
+            if (result.Success)
+            {
+                probeCts.Cancel();
+                _log.Debug("Selected fastest Steam image CDN: {BaseUrl} ({ElapsedMs}ms)", result.BaseUrl,
+                    result.ElapsedMs);
+                return result.BaseUrl;
+            }
+        }
+
+        cancellationToken.ThrowIfCancellationRequested();
+        _log.Debug("All HEAD probes failed for Steam image CDNs, falling back to ordered GET attempts.");
+        return SteamImageCdnBaseUrls[0];
+    }
+
+    private static IReadOnlyList<string> BuildOrderedCdnBaseUrls(string preferredBaseUrl)
+    {
+        static bool IsCommunityAssetsPath(string url) =>
+            url.Contains("/community_assets/", StringComparison.OrdinalIgnoreCase);
+
+        var preferredIsNewPath = IsCommunityAssetsPath(preferredBaseUrl);
+        var ordered = new List<string>(SteamImageCdnBaseUrls.Length) { preferredBaseUrl };
+
+        // Prefer switching paths immediately on 404 (some older games only exist on the legacy path).
+        ordered.AddRange(SteamImageCdnBaseUrls.Where(u =>
+            !string.Equals(u, preferredBaseUrl, StringComparison.OrdinalIgnoreCase) &&
+            IsCommunityAssetsPath(u) != preferredIsNewPath));
+        ordered.AddRange(SteamImageCdnBaseUrls.Where(u =>
+            !string.Equals(u, preferredBaseUrl, StringComparison.OrdinalIgnoreCase) &&
+            IsCommunityAssetsPath(u) == preferredIsNewPath));
+
+        return ordered;
+    }
+
+    private async Task DownloadAchievementFileWithFallbackAsync(string fileName, string targetPath,
+        IReadOnlyList<string> orderedCdnBaseUrls, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(fileName))
+            return;
+
+        Exception? lastError = null;
+        foreach (var baseUrl in orderedCdnBaseUrls)
+        {
+            var imageUrl = $"{baseUrl}{AppID}/{fileName}";
+            try
+            {
+                using var response = await SharedHttpClient.GetAsync(new Uri(imageUrl, UriKind.Absolute),
+                    HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
+                if (response.StatusCode == HttpStatusCode.NotFound)
+                {
+                    _log.Debug("Achievement image returned 404 on {Url}, trying next CDN...", imageUrl);
+                    continue;
+                }
+
+                response.EnsureSuccessStatusCode();
+                await using var responseStream =
+                    new FileStream(targetPath, FileMode.Create, FileAccess.Write, FileShare.None);
+                await response.Content.CopyToAsync(responseStream, cancellationToken).ConfigureAwait(false);
+                return;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                lastError = ex;
+                _log.Debug(ex, "Failed to download achievement image from {Url}, trying next CDN...", imageUrl);
+            }
+        }
+
+        if (lastError != null)
+            _log.Error(lastError, "Failed to download achievement image \"{FileName}\" from all CDNs.", fileName);
+        else
+            _log.Error("Achievement image \"{FileName}\" returned 404 on all CDNs.", fileName);
+    }
+
+    private async Task<List<GameAchievementApiItem>?> FetchGameAchievementsByLanguageAsync(string language,
+        CancellationToken cancellationToken = default)
+    {
+        var apiUrl = $"{GetGameAchievementsUrl}?appid={AppID}&language={Uri.EscapeDataString(language)}";
+
+        for (var attempt = 1; attempt <= AchievementApiMaxAttempts; attempt++)
+        {
+            try
+            {
+                using var response = await SharedHttpClient.GetAsync(new Uri(apiUrl, UriKind.Absolute),
+                    HttpCompletionOption.ResponseContentRead, cancellationToken).ConfigureAwait(false);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    var body = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                    var parsed = JsonSerializer.Deserialize<GameAchievementsApiResponse>(body);
+                    return parsed?.Response?.Achievements ?? [];
+                }
+
+                var shouldRetry = response.StatusCode == HttpStatusCode.TooManyRequests ||
+                                  (int)response.StatusCode >= 500;
+                if (!shouldRetry || attempt == AchievementApiMaxAttempts)
+                {
+                    _log.Warning(
+                        "GetGameAchievements returned HTTP {StatusCode} for AppID {AppID} (language={Language}).",
+                        (int)response.StatusCode, AppID, language);
+                    return null;
+                }
+
+                var delay = response.Headers.RetryAfter?.Delta ?? TimeSpan.FromSeconds(attempt);
+                if (delay > TimeSpan.FromSeconds(10)) delay = TimeSpan.FromSeconds(10);
+                _log.Debug(
+                    "GetGameAchievements returned HTTP {StatusCode} for language={Language}, retrying in {DelayMs}ms (attempt {Attempt}/{Max}).",
+                    (int)response.StatusCode, language, (int)delay.TotalMilliseconds, attempt,
+                    AchievementApiMaxAttempts);
+                await Task.Delay(delay, cancellationToken).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                if (attempt == AchievementApiMaxAttempts)
+                {
+                    _log.Warning(ex,
+                        "Failed to fetch GetGameAchievements for AppID {AppID} (language={Language}).", AppID,
+                        language);
+                    return null;
+                }
+
+                _log.Debug(ex,
+                    "Transient error fetching GetGameAchievements for language={Language}, retrying (attempt {Attempt}/{Max}).",
+                    language, attempt, AchievementApiMaxAttempts);
+                await Task.Delay(TimeSpan.FromSeconds(attempt), cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        return null;
+    }
+
+    protected async Task<bool> GenerateAchievementsFromPublicApiAsync(IEnumerable<string> targetLanguages,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            _log.Debug("Generating multi-language achievements via public GetGameAchievements API...");
+
+            var englishItems = await FetchGameAchievementsByLanguageAsync("english", cancellationToken)
+                .ConfigureAwait(false);
+            if (englishItems == null)
+                return false;
+
+            var achievements = new List<MultiLangAchievement>();
+            var achievementByName = new Dictionary<string, MultiLangAchievement>(StringComparer.OrdinalIgnoreCase);
+            var englishNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var englishDescs = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var uniqueImageFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var orderedImageFiles = new List<string>();
+
+            void RegisterImageFile(string rawIcon)
+            {
+                if (string.IsNullOrWhiteSpace(rawIcon))
+                    return;
+
+                var fileName = Path.GetFileName(rawIcon.Trim());
+                if (!string.IsNullOrEmpty(fileName) && uniqueImageFiles.Add(fileName))
+                    orderedImageFiles.Add(fileName);
+            }
+
+            foreach (var item in englishItems)
+            {
+                if (string.IsNullOrWhiteSpace(item.InternalName))
+                    continue;
+
+                if (achievementByName.ContainsKey(item.InternalName))
+                    continue;
+
+                var iconFile = string.IsNullOrWhiteSpace(item.Icon) ? string.Empty : Path.GetFileName(item.Icon.Trim());
+                var iconGrayFile = string.IsNullOrWhiteSpace(item.IconGray)
+                    ? string.Empty
+                    : Path.GetFileName(item.IconGray.Trim());
+
+                float? unlockPercentage = null;
+                if (!string.IsNullOrWhiteSpace(item.PlayerPercentUnlocked) &&
+                    float.TryParse(item.PlayerPercentUnlocked, NumberStyles.Float, CultureInfo.InvariantCulture,
+                        out var parsedPercent) &&
+                    parsedPercent is >= 0f and <= 100f)
+                {
+                    unlockPercentage = parsedPercent;
+                }
+
+                var ach = new MultiLangAchievement
+                {
+                    Name = item.InternalName,
+                    Hidden = item.Hidden ? 1 : 0,
+                    Icon = string.IsNullOrEmpty(iconFile) ? string.Empty : $"achievement_images/{iconFile}",
+                    IconGray = string.IsNullOrEmpty(iconGrayFile) ? string.Empty : $"achievement_images/{iconGrayFile}",
+                    UnlockPercentage = unlockPercentage
+                };
+
+                ach.DisplayName["english"] = item.LocalizedName ?? string.Empty;
+                ach.Description["english"] = item.LocalizedDesc ?? string.Empty;
+
+                englishNames[item.InternalName] = ach.DisplayName["english"];
+                englishDescs[item.InternalName] = ach.Description["english"];
+
+                RegisterImageFile(iconFile);
+                RegisterImageFile(iconGrayFile);
+
+                achievementByName[item.InternalName] = ach;
+                achievements.Add(ach);
+            }
+
+            if (achievements.Count == 0)
+            {
+                _log.Debug("No achievements found.");
+                return true;
+            }
+
+            _log.Debug("Successfully got {Count} achievement{Suffix} (english baseline).", achievements.Count,
+                achievements.Count == 1 ? "" : "s");
+
+            var otherLanguages = targetLanguages
+                .Where(l => !string.IsNullOrWhiteSpace(l))
+                .Select(l => l.Trim().ToLowerInvariant())
+                .Where(l => l != "english")
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            var languageTask = Task.Run(async () =>
+            {
+                if (otherLanguages.Count == 0)
+                    return Array.Empty<(string Language, List<GameAchievementApiItem>? Items)>();
+
+                _log.Debug("Fetching achievement translations in parallel for {Count} language(s): {Languages}",
+                    otherLanguages.Count, string.Join(", ", otherLanguages));
+
+                using var langSemaphore = new SemaphoreSlim(AchievementLanguageConcurrency);
+                var fetchTasks = otherLanguages.Select(async lang =>
+                {
+                    await langSemaphore.WaitAsync(cancellationToken).ConfigureAwait(false);
+                    try
+                    {
+                        var items = await FetchGameAchievementsByLanguageAsync(lang, cancellationToken)
+                            .ConfigureAwait(false);
+                        return (Language: lang, Items: items);
+                    }
+                    finally
+                    {
+                        langSemaphore.Release();
+                    }
+                }).ToList();
+
+                return await Task.WhenAll(fetchTasks).ConfigureAwait(false);
+            }, cancellationToken);
+
+            var imageTask = Task.Run(async () =>
+            {
+                if (!GenerateImages || orderedImageFiles.Count == 0)
+                    return;
+
+                _log.Debug("Downloading {Count} unique achievement image(s)...", orderedImageFiles.Count);
+                var imagePath = Path.Combine(ConfigPath, "achievement_images");
+                Directory.CreateDirectory(imagePath);
+
+                var bestCdn = await SelectBestSteamImageCdnBaseUrlAsync(orderedImageFiles[0], cancellationToken)
+                    .ConfigureAwait(false);
+                var orderedCdns = BuildOrderedCdnBaseUrls(bestCdn);
+
+                using var imageSemaphore = new SemaphoreSlim(AchievementImageDownloadConcurrency);
+                var downloadTasks = orderedImageFiles.Select(async fileName =>
+                {
+                    await imageSemaphore.WaitAsync(cancellationToken).ConfigureAwait(false);
+                    try
+                    {
+                        var targetPath = Path.Combine(imagePath, fileName);
+                        if (DownloadedFile.Contains(targetPath))
+                            return;
+
+                        await DownloadAchievementFileWithFallbackAsync(fileName, targetPath, orderedCdns,
+                            cancellationToken).ConfigureAwait(false);
+                    }
+                    finally
+                    {
+                        imageSemaphore.Release();
+                    }
+                }).ToList();
+
+                await Task.WhenAll(downloadTasks).ConfigureAwait(false);
+                _log.Debug("Downloaded achievement images.");
+            }, cancellationToken);
+
+            await Task.WhenAll(languageTask, imageTask).ConfigureAwait(false);
+
+            var langResults = await languageTask.ConfigureAwait(false);
+            var addedLanguages = 0;
+            foreach (var (language, items) in langResults)
+            {
+                if (items == null || items.Count == 0)
+                    continue;
+
+                var languageHasDiff = false;
+                foreach (var item in items)
+                {
+                    if (string.IsNullOrWhiteSpace(item.InternalName) ||
+                        !achievementByName.TryGetValue(item.InternalName, out var ach))
+                        continue;
+
+                    if (!string.IsNullOrEmpty(item.LocalizedName) &&
+                        !string.Equals(item.LocalizedName, englishNames[item.InternalName], StringComparison.Ordinal))
+                    {
+                        ach.DisplayName[language] = item.LocalizedName;
+                        languageHasDiff = true;
+                    }
+
+                    if (!string.IsNullOrEmpty(item.LocalizedDesc) &&
+                        !string.Equals(item.LocalizedDesc, englishDescs[item.InternalName], StringComparison.Ordinal))
+                    {
+                        ach.Description[language] = item.LocalizedDesc;
+                        languageHasDiff = true;
+                    }
+                }
+
+                if (languageHasDiff)
+                    addedLanguages++;
+            }
+
+            _log.Debug("Saving multi-language achievements ({Languages} additional language(s) with unique text)...",
+                addedLanguages);
+
+            var achievementJson = JsonSerializer.Serialize(
+                achievements,
+                new JsonSerializerOptions
+                {
+                    Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+                    WriteIndented = true
+                });
+            await File.WriteAllTextAsync(Path.Combine(ConfigPath, "achievements.json"), achievementJson,
+                    cancellationToken)
+                .ConfigureAwait(false);
+
+            _log.Debug("Generated multi-language achievements.");
+            return true;
+        }
+        catch (OperationCanceledException)
+        {
+            _log.Debug("Operation was canceled.");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            _log.Warning(ex, "Failed to generate achievements via GetGameAchievements API.");
+            return false;
+        }
+    }
+
     protected async Task GenerateAchievements(CancellationToken cancellationToken = default)
     {
         try
@@ -728,6 +1266,67 @@ internal abstract class Generator
         /// </summary>
         [JsonPropertyName("name")]
         public string Name { get; set; } = string.Empty;
+    }
+
+    protected class GameAchievementsApiResponse
+    {
+        [JsonPropertyName("response")]
+        public GameAchievementsResponseBody? Response { get; set; }
+    }
+
+    protected class GameAchievementsResponseBody
+    {
+        [JsonPropertyName("achievements")]
+        public List<GameAchievementApiItem>? Achievements { get; set; }
+    }
+
+    protected class GameAchievementApiItem
+    {
+        [JsonPropertyName("internal_name")]
+        public string InternalName { get; set; } = string.Empty;
+
+        [JsonPropertyName("localized_name")]
+        public string LocalizedName { get; set; } = string.Empty;
+
+        [JsonPropertyName("localized_desc")]
+        public string LocalizedDesc { get; set; } = string.Empty;
+
+        [JsonPropertyName("icon")]
+        public string Icon { get; set; } = string.Empty;
+
+        [JsonPropertyName("icon_gray")]
+        public string IconGray { get; set; } = string.Empty;
+
+        [JsonPropertyName("hidden")]
+        public bool Hidden { get; set; }
+
+        [JsonPropertyName("player_percent_unlocked")]
+        public string? PlayerPercentUnlocked { get; set; }
+    }
+
+    public class MultiLangAchievement
+    {
+        [JsonPropertyName("description")]
+        public Dictionary<string, string> Description { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+        [JsonPropertyName("displayName")]
+        public Dictionary<string, string> DisplayName { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+        [JsonPropertyName("hidden")]
+        public int Hidden { get; set; }
+
+        [JsonPropertyName("icon")]
+        public string Icon { get; set; } = string.Empty;
+
+        [JsonPropertyName("icon_gray")]
+        public string IconGray { get; set; } = string.Empty;
+
+        [JsonPropertyName("name")]
+        public string Name { get; set; } = string.Empty;
+
+        [JsonPropertyName("unlock_percentage")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public float? UnlockPercentage { get; set; }
     }
 }
 
@@ -1590,8 +2189,9 @@ internal class GeneratorSteamClient : Generator
         }
     }
 
-    private async Task GenerateSupportedLang(CancellationToken cancellationToken = default)
+    private async Task<List<string>> GenerateSupportedLang(CancellationToken cancellationToken = default)
     {
+        var supportedLanguages = new List<string>();
         try
         {
             _log.Debug("Generating supported_languages.txt...");
@@ -1599,13 +2199,13 @@ internal class GeneratorSteamClient : Generator
             if (GameInfoCommon == null)
             {
                 _log.Error("Failed to get game info, skipping generate supported languages...(AppID: {appid})", AppID);
-                return;
+                return supportedLanguages;
             }
 
             if (GameInfoCommon["supported_languages"] != KeyValue.Invalid)
             {
                 _log.Debug("Writing supported_languages.txt...");
-                var sw = new StreamWriter(Path.Combine(ConfigPath, "supported_languages.txt"));
+                using var sw = new StreamWriter(Path.Combine(ConfigPath, "supported_languages.txt"));
                 var newline = "";
                 GameInfoCommon["supported_languages"].Children.ForEach(delegate(KeyValue language)
                 {
@@ -1614,9 +2214,10 @@ internal class GeneratorSteamClient : Generator
                     {
                         sw.Write(newline + language.Name);
                         newline = Environment.NewLine;
+                        if (!string.IsNullOrWhiteSpace(language.Name))
+                            supportedLanguages.Add(language.Name.Trim().ToLowerInvariant());
                     }
                 });
-                sw.Close();
             }
         }
         catch (OperationCanceledException)
@@ -1629,6 +2230,7 @@ internal class GeneratorSteamClient : Generator
         }
 
         _log.Debug("Generated supported_languages.txt.");
+        return supportedLanguages;
     }
 
     private async Task GenerateDepots(CancellationToken cancellationToken = default)
@@ -1882,43 +2484,62 @@ internal class GeneratorSteamClient : Generator
 
             cancellationToken.ThrowIfCancellationRequested();
 
-            var TaskA = Task.Run(async () =>
+            var schemaTask = Task.Run(async () =>
             {
-                if (GetGameSchema(cancellationToken).GetAwaiter().GetResult())
+                var gotSchema = await GetGameSchema(cancellationToken).ConfigureAwait(false);
+                if (gotSchema)
                 {
                     cancellationToken.ThrowIfCancellationRequested();
-                    var Tasks2 = new List<Task>
-                        { GenerateAchievements(cancellationToken), GenerateStats(cancellationToken) };
-                    while (Tasks2.Count > 0)
-                    {
-                        var finishedTask2 = await Task.WhenAny(Tasks2);
-                        Tasks2.Remove(finishedTask2);
-
-                        cancellationToken.ThrowIfCancellationRequested();
-                    }
+                    await GenerateStats(cancellationToken).ConfigureAwait(false);
                 }
-            });
 
+                return gotSchema;
+            }, cancellationToken);
+
+            var achievementLanguages = new List<string>();
             if (WaitForConnected(cancellationToken))
             {
                 await GetAppInfo(AppID).ConfigureAwait(false);
                 cancellationToken.ThrowIfCancellationRequested();
+
+                var supportedLangs = await GenerateSupportedLang(cancellationToken).ConfigureAwait(false);
+                achievementLanguages.AddRange(supportedLangs);
+                achievementLanguages.Add(Config.Config.EMUConfigs.Language.ToString());
+
                 var Tasks1 = new List<Task>
                 {
-                    GenerateSupportedLang(cancellationToken), GenerateDepots(cancellationToken),
-                    GenerateDLCs(cancellationToken), GenerateInventory(cancellationToken),
+                    GenerateAchievementsFromPublicApiAsync(achievementLanguages, cancellationToken)
+                        .ContinueWith(async t =>
+                        {
+                            var ok = await t.ConfigureAwait(false);
+                            if (!ok && await schemaTask.ConfigureAwait(false))
+                                await GenerateAchievements(cancellationToken).ConfigureAwait(false);
+                        }, cancellationToken, TaskContinuationOptions.None, TaskScheduler.Default).Unwrap(),
+                    GenerateDepots(cancellationToken),
+                    GenerateDLCs(cancellationToken),
+                    GenerateInventory(cancellationToken),
                     GenerateControllerInfo(cancellationToken)
                 };
                 while (Tasks1.Count > 0)
                 {
-                    var finishedTask1 = await Task.WhenAny(Tasks1);
+                    var finishedTask1 = await Task.WhenAny(Tasks1).ConfigureAwait(false);
                     Tasks1.Remove(finishedTask1);
+                    await finishedTask1.ConfigureAwait(false);
 
                     cancellationToken.ThrowIfCancellationRequested();
                 }
             }
+            else
+            {
+                achievementLanguages.Add("english");
+                achievementLanguages.Add(Config.Config.EMUConfigs.Language.ToString());
+                var ok = await GenerateAchievementsFromPublicApiAsync(achievementLanguages, cancellationToken)
+                    .ConfigureAwait(false);
+                if (!ok && await schemaTask.ConfigureAwait(false))
+                    await GenerateAchievements(cancellationToken).ConfigureAwait(false);
+            }
 
-            Task.WaitAll(TaskA);
+            await schemaTask.ConfigureAwait(false);
             cancellationToken.ThrowIfCancellationRequested();
             WriteIni();
             steam3?.Disconnect();
@@ -2027,21 +2648,42 @@ internal class GeneratorSteamWeb : Generator
         try
         {
             await GenerateBasic().ConfigureAwait(false);
-            if (GetGameSchema().GetAwaiter().GetResult())
-            {
-                var Tasks2 = new List<Task>
-                {
-                    GenerateAchievements(cancellationToken), GenerateStats(cancellationToken),
-                    GenerateDLCs(cancellationToken), GenerateInventory(cancellationToken)
-                };
-                while (Tasks2.Count > 0)
-                {
-                    var finishedTask2 = await Task.WhenAny(Tasks2);
-                    Tasks2.Remove(finishedTask2);
 
-                    cancellationToken.ThrowIfCancellationRequested();
+            var achievementLanguages = new[]
+            {
+                "english",
+                Config.Config.EMUConfigs.Language.ToString()
+            };
+
+            var achievementsTask = GenerateAchievementsFromPublicApiAsync(achievementLanguages, cancellationToken);
+            var schemaAndOthersTask = Task.Run(async () =>
+            {
+                var gotSchema = await GetGameSchema(cancellationToken).ConfigureAwait(false);
+                if (gotSchema)
+                {
+                    var Tasks2 = new List<Task>
+                    {
+                        GenerateStats(cancellationToken),
+                        GenerateDLCs(cancellationToken),
+                        GenerateInventory(cancellationToken)
+                    };
+                    while (Tasks2.Count > 0)
+                    {
+                        var finishedTask2 = await Task.WhenAny(Tasks2).ConfigureAwait(false);
+                        Tasks2.Remove(finishedTask2);
+                        await finishedTask2.ConfigureAwait(false);
+
+                        cancellationToken.ThrowIfCancellationRequested();
+                    }
                 }
-            }
+
+                return gotSchema;
+            }, cancellationToken);
+
+            var achievementsOk = await achievementsTask.ConfigureAwait(false);
+            var schemaOk = await schemaAndOthersTask.ConfigureAwait(false);
+            if (!achievementsOk && schemaOk)
+                await GenerateAchievements(cancellationToken).ConfigureAwait(false);
 
             cancellationToken.ThrowIfCancellationRequested();
             WriteIni();

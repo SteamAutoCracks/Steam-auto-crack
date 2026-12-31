@@ -318,9 +318,6 @@
   <data name="UseCustomSaveLocation" xml:space="preserve">
     <value>使用自定义保存位置:</value>
   </data>
-  <data name="UseExperimentalFeatures" xml:space="preserve">
-    <value>使用实验性功能</value>
-  </data>
   <data name="UseExperimentalVersionGoldbergEmulator" xml:space="preserve">
     <value>使用实验版 Goldberg 模拟器</value>
   </data>
@@ -371,5 +368,20 @@
   </data>
   <data name="EnableOnlyNotNthTime" xml:space="preserve">
     <value>仅非第 N 次启用</value>
+  </data>
+  <data name="GameFiles" xml:space="preserve">
+    <value>游戏文件</value>
+  </data>
+  <data name="AllFiles" xml:space="preserve">
+    <value>所有文件</value>
+  </data>
+  <data name="GameName" xml:space="preserve">
+    <value>游戏名称</value>
+  </data>
+  <data name="GoldbergConfigExampleFolderMissing" xml:space="preserve">
+    <value>Goldberg Steam 模拟器示例配置文件夹缺失。</value>
+  </data>
+  <data name="GoldbergConfigFolderNotExist" xml:space="preserve">
+    <value>Goldberg Steam 模拟器配置文件夹不存在。</value>
   </data>
 </root>

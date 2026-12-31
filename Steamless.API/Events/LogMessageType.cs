@@ -1,4 +1,6 @@
-﻿/**
+﻿#nullable disable
+
+/**
  * Steamless - Copyright (c) 2015 - 2024 atom0s [atom0s@live.com]
  *
  * This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
@@ -25,34 +27,12 @@
 
 namespace Steamless.API.Events
 {
-    /// <summary>
-    /// Log Message Type Enumeration
-    /// </summary>
     public enum LogMessageType
     {
-        /// <summary>
-        /// Used for general purpose messages.
-        /// </summary>
         Information = 0,
-
-        /// <summary>
-        /// Used for successful messages.
-        /// </summary>
         Success = 1,
-
-        /// <summary>
-        /// Used for warnings.
-        /// </summary>
         Warning = 2,
-
-        /// <summary>
-        /// Used for errors.
-        /// </summary>
         Error = 3,
-
-        /// <summary>
-        /// Used for debug messages.
-        /// </summary>
         Debug = 4
     }
 }

@@ -1,4 +1,6 @@
-﻿/**
+﻿#nullable disable
+
+/**
  * Steamless - Copyright (c) 2015 - 2024 atom0s [atom0s@live.com]
  *
  * This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
@@ -27,83 +29,80 @@ namespace Steamless.Unpacker.Variant10.x86.Classes
 {
     using System.Runtime.InteropServices;
 
-    /// <summary>
-    /// SteamStub DRM Variant 1.0 Header
-    /// </summary>
     [StructLayout(LayoutKind.Sequential)]
     public struct SteamStub32Var10Header
     {
-        public uint GetModuleHandleA_idata;     // The address of GetModuleHandleA inside of the .idata section.
-        public uint GetProcAddress_idata;       // The address of GetProcAddress inside of the .idata section.
-        public uint BindFunction;               // The .bind unpacker function address.
-        public uint BindCodeSize;               // The .bind unpacker function size.
-        public uint Checksum;                   // The checksum of the header data after its initialized. (This is done via addition chunking.)
+        public uint GetModuleHandleA_idata;
+        public uint GetProcAddress_idata;
+        public uint BindFunction;
+        public uint BindCodeSize;
+        public uint Checksum;
         public uint AppId;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x08)]
-        public byte[] SteamAppIDString;         // The SteamAppID of the packed file, in string format.
+        public byte[] SteamAppIDString;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_kernel32dll;          // String: kernel32.dll
+        public byte[] str_kernel32dll;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_user32dll;            // String: user32.dll
+        public byte[] str_user32dll;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_shell32dll;           // String: shell32.dll
+        public byte[] str_shell32dll;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_loadlibraryexa;       // String: LoadLibraryExA
+        public byte[] str_loadlibraryexa;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_freelibrary;          // String: FreeLibrary
+        public byte[] str_freelibrary;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_messageboxa;          // String: MessageBoxA
+        public byte[] str_messageboxa;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x18)]
-        public byte[] str_getmodulefilenamea;   // String: GetModuleFileNameA
+        public byte[] str_getmodulefilenamea;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_lstrlena;             // String: lstrlenA
+        public byte[] str_lstrlena;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_lstrcata;             // String lstrcatA
+        public byte[] str_lstrcata;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_exitprocess;          // String: ExitProcess
+        public byte[] str_exitprocess;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_shellexecutea;        // String: ShellExecuteA
+        public byte[] str_shellexecutea;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_steamerror;           // String: Steam Error
+        public byte[] str_steamerror;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_steamdll;             // String: Steam.dll
+        public byte[] str_steamdll;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x18)]
-        public byte[] str_steamisappsubscribed; // String: SteamIsAppSubscribed
+        public byte[] str_steamisappsubscribed;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_steamstartup;         // String: SteamStartup
+        public byte[] str_steamstartup;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x10)]
-        public byte[] str_steamcleanup;         // String: SteamCleanup
+        public byte[] str_steamcleanup;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x20)]
-        public byte[] str_failedtofindsteam;    // String: Failed to find Steam
+        public byte[] str_failedtofindsteam;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x20)]
-        public byte[] str_failedtoloadsteam;    // String: Failed to load Steam
+        public byte[] str_failedtoloadsteam;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x18)]
-        public byte[] str_steamstoreurl;        // String: steam://store/
+        public byte[] str_steamstoreurl;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x18)]
-        public byte[] str_steamrunurl;          // String: steam://run/
+        public byte[] str_steamrunurl;
 
         [MarshalAs(UnmanagedType.ByValArray, SizeConst = 0x08)]
-        public byte[] str_open;                 // String: open
+        public byte[] str_open;
     }
 }

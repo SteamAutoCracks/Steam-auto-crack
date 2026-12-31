@@ -1,4 +1,6 @@
-﻿/**
+﻿#nullable disable
+
+/**
  * Steamless - Copyright (c) 2015 - 2024 atom0s [atom0s@live.com]
  *
  * This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
@@ -25,101 +27,86 @@
 
 namespace Steamless.API.Model
 {
+    using Events;
+    using PE;
     using Services;
     using System;
+    using System.Collections.Generic;
 
+    /// <summary>
+    /// Base class for an unpacker. The host calls <see cref="Initialize"/> once, parses a file
+    /// once, then asks every plugin <see cref="CanProcessFile"/> and runs the one that claims it.
+    /// A session shares one plugin instance across files, so a run keeps its state on the stack,
+    /// not in fields here.
+    /// </summary>
     public abstract class SteamlessPlugin : IDisposable
     {
-        /// <summary>
-        /// Gets the author of this plugin.
-        /// </summary>
+        protected LoggingService LoggingService { get; private set; }
+
         public virtual string Author => "Steamless Development Team";
 
-        /// <summary>
-        /// Gets the name of this plugin.
-        /// </summary>
         public virtual string Name => "Steamless Plugin";
 
-        /// <summary>
-        /// Gets the description of this plugin.
-        /// </summary>
         public virtual string Description => "The Steamless base plugin class.";
 
         /// <summary>
-        /// Gets the version of this plugin.
+        /// The variants this plugin can unpack, one picker entry each. A plugin that covers more
+        /// than one layout lists them all here. Defaults to the plugin's own name.
         /// </summary>
-        public virtual Version Version => new Version(1, 0, 0, 0);
+        public virtual IReadOnlyList<string> Variants => new[] { this.Name };
 
-        /// <summary>
-        /// Deconstructor
-        /// </summary>
         ~SteamlessPlugin()
         {
             this.Dispose(false);
         }
 
-        /// <summary>
-        /// IDisposable implementation.
-        /// </summary>
         public void Dispose()
         {
             this.Dispose(true);
             GC.SuppressFinalize(this);
         }
 
-        /// <summary>
-        /// IDisposable implementation.
-        /// </summary>
-        /// <param name="disposing"></param>
         protected virtual void Dispose(bool disposing)
         {
         }
 
-        /// <summary>
-        /// Initialize function called when this plugin is first loaded.
-        /// </summary>
-        /// <param name="logService"></param>
-        /// <returns></returns>
         public virtual bool Initialize(LoggingService logService)
         {
-            return false;
+            this.LoggingService = logService;
+            return true;
         }
 
         /// <summary>
-        /// Processing function called when a file is being unpacked. Allows plugins to check the file
-        /// and see if it can handle the file for its intended purpose.
+        /// Whether this plugin claims the image. The host has already parsed and validated it, so
+        /// a claim rule only has to recognise its own variant.
         /// </summary>
-        /// <param name="file"></param>
-        /// <returns></returns>
-        public virtual bool CanProcessFile(string file)
+        public virtual bool CanProcessFile(PeImage file)
         {
             return false;
         }
 
         /// <summary>
-        /// Processing function called to allow the plugin to process the file.
+        /// The most specific variant this plugin recognises in an image it claimed. Detection
+        /// prints it, so a plugin covering several layouts can say which one the file uses. The
+        /// host calls this only after <see cref="CanProcessFile"/> returns true.
         /// </summary>
-        /// <param name="file"></param>
-        /// <param name="options"></param>
-        /// <returns></returns>
-        public virtual bool ProcessFile(string file, SteamlessOptions options)
+        public virtual string DetectVariant(PeImage file)
+        {
+            return this.Name;
+        }
+
+        /// <summary>
+        /// Unpacks the image the host parsed. Returns false when the file turns out not to be this
+        /// variant, or when a step failed and logged why.
+        /// </summary>
+        public virtual bool ProcessFile(PeImage file, SteamlessOptions options)
         {
             return false;
         }
 
-        // Sibling-aware entry point: passes the full plugin list so dispatch logic can consider other plugins.
-        public virtual bool ProcessFile(string file, SteamlessOptions options, System.Collections.Generic.IEnumerable<SteamlessPlugin> siblings)
+        protected void Log(string message, LogMessageType type)
         {
-            return this.ProcessFile(file, options);
+            this.LoggingService?.OnAddLogMessage(this, new LogMessageEventArgs(message, type));
         }
-
-
-        /// <summary>
-        /// Returns a string that represents the current object.
-        /// </summary>
-        /// <returns>
-        /// A string that represents the current object.
-        /// </returns>
-        public string DisplayName => this.Name + " - " + this.Description;
     }
 }

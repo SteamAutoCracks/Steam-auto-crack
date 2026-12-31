@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Despre</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>Nume cont:</value>
+  </data>
+  <data name="AppIDFinder" xml:space="preserve">
+    <value>Căutare AppID</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Nume aplicație:</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Anulare</value>
+  </data>
+  <data name="CannotGetAppNameFromInputPath" xml:space="preserve">
+    <value>Nu s-a putut obține numele aplicației din calea introdusă.</value>
+  </data>
+  <data name="CheckingAllGoldbergEmulatorFileExistsOrNot" xml:space="preserve">
+    <value>Se verifică fișierele emulatorului Goldberg...</value>
+  </data>
+  <data name="ClearLog" xml:space="preserve">
+    <value>Golire jurnal</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="CreateCrackReadmeFile" xml:space="preserve">
+    <value>Creează fișier Readme pentru crack</value>
+  </data>
+  <data name="CurrentGoldbergSteamEmulatorVersion" xml:space="preserve">
+    <value>Versiunea curentă Goldberg: </value>
+  </data>
+  <data name="DisableNetworking" xml:space="preserve">
+    <value>Dezactivează rețeaua</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Descărcare</value>
+  </data>
+  <data name="EmptyAppIDPleaseSelectOneUsingAppIDFinder" xml:space="preserve">
+    <value>AppID gol. Selectați unul cu Căutare AppID.</value>
+  </data>
+  <data name="EnableDebugLog" xml:space="preserve">
+    <value>Activează jurnalul de depanare</value>
+  </data>
+  <data name="EnableOverlay" xml:space="preserve">
+    <value>Activează suprapunerea</value>
+  </data>
+  <data name="ErrorWhenSelectingFile" xml:space="preserve">
+    <value>Eroare la selectarea fișierului:</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Ieșire</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Eșuat</value>
+  </data>
+  <data name="FailedToCheckGoldbergEmulator" xml:space="preserve">
+    <value>Verificarea emulatorului Goldberg a eșuat.</value>
+  </data>
+  <data name="FailedToLoadAppListPleaseRestartSteamAutoCrackToTryAgain" xml:space="preserve">
+    <value>Nu s-a putut încărca lista de aplicații. Introduceți cheia Steam Web API și actualizați lista în setări.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fișier</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="ForceDownload" xml:space="preserve">
+    <value>Forțează descărcarea</value>
+  </data>
+  <data name="ForceGenerateForEachSteam__api64Dll" xml:space="preserve">
+    <value>Forțează generarea pentru fiecare steam__api(64).dll</value>
+  </data>
+  <data name="ForceUpdateSteamAppList" xml:space="preserve">
+    <value>Forțează actualizarea listei Steam</value>
+  </data>
+  <data name="FuzzySearch" xml:space="preserve">
+    <value>Căutare aproximativă</value>
+  </data>
+  <data name="GenerateAchievementImages" xml:space="preserve">
+    <value>Generează imaginile realizărilor</value>
+  </data>
+  <data name="GenerateSteamInterfacesFile" xml:space="preserve">
+    <value>Generează fișierul Steam Interfaces</value>
+  </data>
+  <data name="GeneratorAPI" xml:space="preserve">
+    <value>API generator:</value>
+  </data>
+  <data name="GoldbergEmulatorFileIsMissingNDownloadGoldbergEmulator1" xml:space="preserve">
+    <value>Fișierul emulatorului Goldberg lipsește.</value>
+  </data>
+  <data name="GoldbergEmulatorFileIsMissingNDownloadGoldbergEmulator2" xml:space="preserve">
+    <value>Descărcați emulatorul Goldberg?</value>
+  </data>
+  <data name="KeepBindSection" xml:space="preserve">
+    <value>Păstrează secțiunea .bind</value>
+  </data>
+  <data name="KeepDOSStubData" xml:space="preserve">
+    <value>Păstrează datele DOS Stub</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Limbă:</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Nivel</value>
+  </data>
+  <data name="ListenPort" xml:space="preserve">
+    <value>Port de ascultare:</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Se încarcă...</value>
+  </data>
+  <data name="Log" xml:space="preserve">
+    <value>Jurnal</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Mesaj</value>
+  </data>
+  <data name="OfflineMode" xml:space="preserve">
+    <value>Mod offline</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OpenConfigFolder" xml:space="preserve">
+    <value>Deschide folderul de configurare</value>
+  </data>
+  <data name="OpenExampleConfig" xml:space="preserve">
+    <value>Deschide configurația exemplu</value>
+  </data>
+  <data name="OrGetSteamAppIDOn" xml:space="preserve">
+    <value>Sau obțineți Steam AppID pe</value>
+  </data>
+  <data name="OutputLogToFile" xml:space="preserve">
+    <value>Salvează jurnalul în fișier</value>
+  </data>
+  <data name="OutputPath" xml:space="preserve">
+    <value>Cale de ieșire:</value>
+  </data>
+  <data name="PackFileWithZipArchive" xml:space="preserve">
+    <value>Arhivează fișierul în Zip</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Cale: </value>
+  </data>
+  <data name="RealignSections" xml:space="preserve">
+    <value>Realiniază secțiunile</value>
+  </data>
+  <data name="RecalculateFileChecksum" xml:space="preserve">
+    <value>Recalculează suma de control</value>
+  </data>
+  <data name="RestoreToDefaultConfig" xml:space="preserve">
+    <value>Restabilește configurația implicită</value>
+  </data>
+  <data name="SaveConfigFile" xml:space="preserve">
+    <value>Salvează fișierul de configurare</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Căutare</value>
+  </data>
+  <data name="Searching" xml:space="preserve">
+    <value>Se caută...</value>
+  </data>
+  <data name="SelectFolderOrFile" xml:space="preserve">
+    <value>Selectați folder sau fișier?</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Sursă</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Pornire</value>
+  </data>
+  <data name="SteamAppID" xml:space="preserve">
+    <value>Steam AppID:</value>
+  </data>
+  <data name="SteamGameAutomaticCracker" xml:space="preserve">
+    <value>Crack automat pentru jocuri Steam</value>
+  </data>
+  <data name="SteamID" xml:space="preserve">
+    <value>Steam ID:</value>
+  </data>
+  <data name="SteamWebAPIKey" xml:space="preserve">
+    <value>Cheie Steam Web API:</value>
+  </data>
+  <data name="SteamWebAPIAccessToken" xml:space="preserve">
+    <value>Token de acces Steam Web API:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Actualizare/Descărcare</value>
+  </data>
+  <data name="UseCustomBroadcastIP" xml:space="preserve">
+    <value>IP de difuzare personalizat:</value>
+  </data>
+  <data name="UseCustomSaveLocation" xml:space="preserve">
+    <value>Locație de salvare personalizată:</value>
+  </data>
+  <data name="UseExperimentalVersionGoldbergEmulator" xml:space="preserve">
+    <value>Folosește versiunea experimentală Goldberg</value>
+  </data>
+  <data name="UseSteamWebAppList" xml:space="preserve">
+    <value>Folosește lista de aplicații Steam Web</value>
+  </data>
+  <data name="_1GenerateGoldbergSteamEmulatorGameInfo" xml:space="preserve">
+    <value>1. Generează informații Goldberg Steam Emulator</value>
+  </data>
+  <data name="_2GenerateGoldbergSteamEmulatorConfiguration" xml:space="preserve">
+    <value>2. Generează configurația Goldberg Steam Emulator</value>
+  </data>
+  <data name="_3UnpackSteamStub" xml:space="preserve">
+    <value>3. Despachetează SteamStub</value>
+  </data>
+  <data name="_4ApplyGoldbergSteamEmulator" xml:space="preserve">
+    <value>4. Aplică Goldberg Steam Emulator</value>
+  </data>
+  <data name="_5GenerateCrackOnlyFiles" xml:space="preserve">
+    <value>5. Generează doar fișierele crack</value>
+  </data>
+  <data name="_6RestoreCrack" xml:space="preserve">
+    <value>6. Restabilește crack-ul</value>
+  </data>
+  <data name="SteamAPICheckBypassDLL" xml:space="preserve">
+    <value>DLL SteamAPICheckBypass:</value>
+  </data>
+  <data name="NthTime" xml:space="preserve">
+    <value>A N-a oară:</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Oprire</value>
+  </data>
+  <data name="SteamAPICheckBypassMode" xml:space="preserve">
+    <value>Mod SteamAPICheckBypass:</value>
+  </data>
+  <data name="Ticket" xml:space="preserve">
+    <value>Tichet:</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Dezactivat</value>
+  </data>
+  <data name="EnableAllTime" xml:space="preserve">
+    <value>Activ mereu</value>
+  </data>
+  <data name="EnableOnlyNthTime" xml:space="preserve">
+    <value>Activ doar a N-a oară</value>
+  </data>
+  <data name="EnableOnlyNotNthTime" xml:space="preserve">
+    <value>Activ cu excepția a N-a oară</value>
+  </data>
+  <data name="GameFiles" xml:space="preserve">
+    <value>Fișiere joc</value>
+  </data>
+  <data name="AllFiles" xml:space="preserve">
+    <value>Toate fișierele</value>
+  </data>
+  <data name="GameName" xml:space="preserve">
+    <value>Nume joc</value>
+  </data>
+  <data name="GoldbergConfigExampleFolderMissing" xml:space="preserve">
+    <value>Folderul EXAMPLE pentru configurația Goldberg Steam Emulator lipsește.</value>
+  </data>
+  <data name="GoldbergConfigFolderNotExist" xml:space="preserve">
+    <value>Folderul de configurare Goldberg Steam Emulator nu există.</value>
+  </data>
+</root>

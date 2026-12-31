@@ -43,7 +43,7 @@
         <Grid Margin="0,205,0,0" Height="50" Width="480" VerticalAlignment="Top">
             <Border BorderBrush="Black" BorderThickness="1"/>
             <TextBlock HorizontalAlignment="Left" Margin="10,17,0,0" TextWrapping="Wrap" Text="{I18N {x:Static steamAutoCrack:LangKeys.Language}}" VerticalAlignment="Top"/>
-            <ComboBox x:Name="Language" HorizontalAlignment="Left" Margin="80,8,0,0" VerticalAlignment="Top" Width="130" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}">
+            <ComboBox x:Name="Language" HorizontalAlignment="Left" Margin="80,8,0,0" VerticalAlignment="Top" Width="195" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}">
                 <ComboBox.ItemTemplate>
                     <DataTemplate>
                         <TextBlock Text="{Binding Converter={StaticResource enumConverter}}"/>

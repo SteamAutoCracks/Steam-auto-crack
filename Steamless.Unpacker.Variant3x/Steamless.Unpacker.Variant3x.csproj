@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ProjectGuid>{BCE3EBB5-5C6E-4E9A-A0EC-3FE43F3FFE48}</ProjectGuid>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <OutputType>Library</OutputType>
+    <RootNamespace>Steamless.Unpacker.Variant3x</RootNamespace>
+    <AssemblyName>Steamless.Unpacker.Variant3x</AssemblyName>
+    <Description>Steamless SteamStub Variant v3.x Unpacker</Description>
+    <Platforms>x86</Platforms>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <OutputPath>..\Steamless\bin\x86\Debug\Plugins\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>..\Steamless\bin\x86\Release\Plugins\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Steamless.API\Steamless.API.csproj" />
+    <ProjectReference Include="..\Steamless.Unpacker.Common\Steamless.Unpacker.Common.csproj" />
+  </ItemGroup>
+</Project>

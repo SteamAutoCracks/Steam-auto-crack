@@ -97,7 +97,10 @@ internal class SettingsViewModel : INotifyPropertyChanged
             if (value != Config.Language)
             {
                 Config.Language = value;
-                I18NExtension.Culture = new CultureInfo(Config.GetLanguage());
+                var culture = new System.Globalization.CultureInfo(Config.GetLanguage());
+                System.Threading.Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(Config.GetLanguage());
+                Properties.Resources.Culture = culture;
+                I18NExtension.Culture = culture;
                 NotifyPropertyChanged();
             }
         }

@@ -23,7 +23,11 @@
         <DataGrid x:Name="Apps" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" ItemsSource="{Binding Apps}" SelectedItem="{Binding Selected}" Margin="10,65,10,40" MouseDoubleClick="Apps_MouseDoubleClick">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="AppID" Binding="{Binding AppId}" Width="70" />
-                <DataGridTextColumn Header="Game Name" Binding="{Binding Name}" Width="445" />
+                <DataGridTextColumn Binding="{Binding Name}" Width="445">
+                    <DataGridTextColumn.Header>
+                        <TextBlock Text="{I18N {x:Static steamAutoCrack:LangKeys.GameName}}" />
+                    </DataGridTextColumn.Header>
+                </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
         <Button x:Name="Search" Content="{Binding SearchBtnString}" HorizontalAlignment="Left" Margin="446,5,0,0" VerticalAlignment="Top" Width="95" Click="Search_Click" IsDefault="True"/>

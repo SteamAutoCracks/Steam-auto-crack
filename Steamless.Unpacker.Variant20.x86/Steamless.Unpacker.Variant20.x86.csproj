@@ -1,6 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <ProjectGuid>{4F11F26D-2946-467F-A4E9-9E2A619A1FD3}</ProjectGuid>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
     <OutputType>Library</OutputType>
     <RootNamespace>Steamless.Unpacker.Variant20.x86</RootNamespace>
     <AssemblyName>Steamless.Unpacker.Variant20.x86</AssemblyName>
@@ -15,10 +18,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Iced" Version="1.21.0" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Steamless.API\Steamless.API.csproj" />
+    <ProjectReference Include="..\Steamless.Unpacker.Common\Steamless.Unpacker.Common.csproj" />
   </ItemGroup>
 </Project>

@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <ProjectGuid>{56C95629-3B34-47FE-B988-04274409294F}</ProjectGuid>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
     <OutputType>Library</OutputType>
     <RootNamespace>Steamless.API</RootNamespace>
     <AssemblyName>Steamless.API</AssemblyName>

@@ -16,6 +16,7 @@ namespace SteamAutoCrack.Core.Utils
         private const string GoldbergReleaseUrl = "https://api.github.com/repos/Detanup01/gbe_fork/releases";
 
         private const string GoldbergAssetName = "emu-win-release-vs26.7z";
+        private const long MinLzma2DictionarySizeLimit = 256L * 1024 * 1024;
         public static bool Downloading;
         private readonly ILogger _log;
 
@@ -31,6 +32,13 @@ namespace SteamAutoCrack.Core.Utils
 
         static EMUUpdater()
         {
+            // SharpCompress 0.50.12+ defaults LZMA2 dictionary limit to 64 MiB,
+            // which is too small for gbe_fork release 7z archives.
+            if (DictionarySizeLimits.Lzma2 < MinLzma2DictionarySizeLimit)
+            {
+                DictionarySizeLimits.Lzma2 = MinLzma2DictionarySizeLimit;
+            }
+
             if (!_httpClient.DefaultRequestHeaders.Contains("User-Agent"))
             {
                 _httpClient.DefaultRequestHeaders.Add("User-Agent",

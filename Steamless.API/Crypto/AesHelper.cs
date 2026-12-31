@@ -1,4 +1,6 @@
-﻿/**
+﻿#nullable disable
+
+/**
  * Steamless - Copyright (c) 2015 - 2024 atom0s [atom0s@live.com]
  *
  * This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
@@ -26,41 +28,25 @@
 namespace Steamless.API.Crypto
 {
     using System;
-    using System.Collections.Generic;
-    using System.IO;
     using System.Security.Cryptography;
 
     public class AesHelper : IDisposable
     {
-        /// <summary>
-        /// Internal original key set by the user of this class.
-        /// </summary>
+        /// <summary>How many ciphertext bytes a streaming decrypt reads at a time.</summary>
+        public const int ChunkSize = 0x10000;
+
         private readonly byte[] m_OriginalKey;
-
-        /// <summary>
-        /// Internal original iv set by the user of this class.
-        /// </summary>
         private readonly byte[] m_OriginalIv;
-
-        /// <summary>
-        /// Internal AES crypto provider.
-        /// </summary>
+        private byte[] m_WorkingIv;
         private Aes m_AesCryptoProvider;
 
-        /// <summary>
-        /// Default Constructor
-        /// </summary>
-        /// <param name="key"></param>
-        /// <param name="iv"></param>
-        /// <param name="mode"></param>
-        /// <param name="padding"></param>
+        // codeql[cs/ecb-encryption] ECB mode required for SteamStub variant compatibility
         public AesHelper(byte[] key, byte[] iv, CipherMode mode = CipherMode.ECB, PaddingMode padding = PaddingMode.None)
         {
-            // Store the original key and iv..
             this.m_OriginalKey = key;
             this.m_OriginalIv = iv;
+            this.m_WorkingIv = iv;
 
-            // Create the AES crypto provider..
             this.m_AesCryptoProvider = Aes.Create();
             this.m_AesCryptoProvider.Key = key;
             this.m_AesCryptoProvider.IV = iv;
@@ -68,50 +54,47 @@ namespace Steamless.API.Crypto
             this.m_AesCryptoProvider.Padding = padding;
         }
 
-        /// <summary>
-        /// Default Deconstructor
-        /// </summary>
         ~AesHelper()
         {
             this.Dispose(false);
         }
 
-        /// <summary>
-        /// IDispose implementation.
-        /// </summary>
+        private byte[] WorkingIv => this.m_WorkingIv ?? this.m_OriginalIv;
+
         public void Dispose()
         {
             this.Dispose(true);
             GC.SuppressFinalize(this);
         }
 
-        /// <summary>
-        /// IDispose implementation.
-        /// </summary>
-        /// <param name="disposing"></param>
         protected virtual void Dispose(bool disposing)
         {
             this.m_AesCryptoProvider?.Dispose();
             this.m_AesCryptoProvider = null;
         }
-
         /// <summary>
-        /// Rebuilds the current iv (or the one given).
+        /// Derives the working IV from the stub's IV. The input array stays untouched, so a second
+        /// call starts from the same place.
         /// </summary>
-        /// <param name="iv"></param>
-        /// <returns></returns>
         public bool RebuildIv(byte[] iv = null)
         {
-            // Use the current iv if none is set..
-            if (iv == null)
-                iv = this.m_OriginalIv;
+            var source = iv ?? this.m_OriginalIv;
+
+            var blockSize = this.m_AesCryptoProvider.BlockSize / 8;
+            if (source == null || source.Length != blockSize)
+                return false;
 
             try
             {
+                var transformed = new byte[source.Length];
                 using (var decryptor = this.m_AesCryptoProvider.CreateDecryptor())
                 {
-                    return decryptor.TransformBlock(iv, 0, iv.Length, this.m_OriginalIv, 0) > 0;
+                    if (decryptor.TransformBlock(source, 0, source.Length, transformed, 0) <= 0)
+                        return false;
                 }
+
+                this.m_WorkingIv = transformed;
+                return true;
             }
             catch (Exception)
             {
@@ -120,53 +103,69 @@ namespace Steamless.API.Crypto
         }
 
         /// <summary>
-        /// Decrypts the given data using the given mode and padding.
+        /// Decrypts prefix followed by source as one stream, writing up to destinationLength
+        /// bytes to destination. The 3.x stubs keep the first ciphertext block in the header, and
+        /// joining the two into one array would cost a full copy of the code section. The source
+        /// is a window onto the file, so the caller never hands over the image's bytes.
         /// </summary>
-        /// <param name="data"></param>
-        /// <param name="mode"></param>
-        /// <param name="padding"></param>
-        /// <returns></returns>
-        public byte[] Decrypt(byte[] data, CipherMode mode, PaddingMode padding)
+        public bool Decrypt(byte[] prefix, ReadOnlyMemory<byte> source, int sourceLength, byte[] destination, int destinationLength, CipherMode mode, PaddingMode padding)
         {
             ICryptoTransform decryptor = null;
-            MemoryStream mStream = null;
-            CryptoStream cStream = null;
 
             try
             {
-                // Update the mode and padding for the decryption..
+                var blockSize = this.m_AesCryptoProvider.BlockSize / 8;
+                var prefixLength = prefix?.Length ?? 0;
+
+                if (destination == null || destinationLength <= 0)
+                    return false;
+                if (sourceLength <= 0 || sourceLength > source.Length || prefixLength % blockSize != 0 || sourceLength % blockSize != 0)
+                    return false;
+
                 this.m_AesCryptoProvider.Mode = mode;
                 this.m_AesCryptoProvider.Padding = padding;
 
-                // Create the decryptor..
-                decryptor = this.m_AesCryptoProvider.CreateDecryptor(this.m_OriginalKey, this.m_OriginalIv);
+                decryptor = this.m_AesCryptoProvider.CreateDecryptor(this.m_OriginalKey, this.WorkingIv);
 
-                // Create a memory stream for our data..
-                mStream = new MemoryStream(data);
+                var scratch = new byte[Math.Max(ChunkSize, prefixLength)];
+                var input = new byte[ChunkSize];
+                var written = 0;
 
-                // Create the crypto stream..
-                cStream = new CryptoStream(mStream, decryptor, CryptoStreamMode.Read);
+                if (prefixLength > 0)
+                {
+                    var produced = decryptor.TransformBlock(prefix, 0, prefixLength, scratch, 0);
+                    written += CopyResult(scratch, produced, destination, written, destinationLength);
+                }
 
-                // Decrypt the data..
-                var totalBuffer = new List<byte>();
-                var buffer = new byte[16];
-                int read;
-                // Read can return fewer than 16 bytes; append only the bytes actually read.
-                while ((read = cStream.Read(buffer, 0, 16)) > 0)
-                    totalBuffer.AddRange(buffer.AsSpan(0, read));
+                for (var offset = 0; offset < sourceLength && written < destinationLength; offset += ChunkSize)
+                {
+                    var count = Math.Min(ChunkSize, sourceLength - offset);
+                    source.Slice(offset, count).CopyTo(input);
 
-                return totalBuffer.ToArray();
+                    var produced = decryptor.TransformBlock(input, 0, count, scratch, 0);
+                    written += CopyResult(scratch, produced, destination, written, destinationLength);
+                }
+
+                return written == destinationLength;
             }
             catch (Exception)
             {
-                return null;
+                return false;
             }
             finally
             {
-                cStream?.Dispose();
-                mStream?.Dispose();
                 decryptor?.Dispose();
             }
+        }
+
+        private static int CopyResult(byte[] source, int produced, byte[] destination, int written, int destinationLength)
+        {
+            var copy = Math.Min(produced, destinationLength - written);
+            if (copy <= 0)
+                return 0;
+
+            Buffer.BlockCopy(source, 0, destination, written, copy);
+            return copy;
         }
     }
 }

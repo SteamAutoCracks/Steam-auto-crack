@@ -1,4 +1,6 @@
-﻿/**
+﻿#nullable disable
+
+/**
  * Steamless - Copyright (c) 2015 - 2024 atom0s [atom0s@live.com]
  *
  * This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
@@ -25,93 +27,25 @@
 
 namespace Steamless.API.Model
 {
-    public class SteamlessOptions : NotifiableModel
+    public class SteamlessOptions
     {
-        /// <summary>
-        /// Default Constructor
-        /// </summary>
-        public SteamlessOptions()
-        {
-            this.VerboseOutput = true;
-            this.KeepBindSection = false;
-            this.DumpPayloadToDisk = false;
-            this.DumpSteamDrmpToDisk = false;
-            this.UseExperimentalFeatures = false;
-            this.DontRealignSections = true;
-            this.ZeroDosStubData = true;
-            this.RecalculateFileChecksum = false;
-        }
+        public bool VerboseOutput { get; set; } = true;
 
-        /// <summary>
-        /// Gets or sets the verbose output option value.
-        /// </summary>
-        public bool VerboseOutput
-        {
-            get => this.Get<bool>("VerboseOutput");
-            set => this.Set("VerboseOutput", value);
-        }
+        public bool KeepBindSection { get; set; }
 
-        /// <summary>
-        /// Gets or sets the keep bind section option value.
-        /// </summary>
-        public bool KeepBindSection
-        {
-            get => this.Get<bool>("KeepBindSection");
-            set => this.Set("KeepBindSection", value);
-        }
+        public bool DumpPayloadToDisk { get; set; }
 
-        /// <summary>
-        /// Gets or sets the dump payload to disk option value.
-        /// </summary>
-        public bool DumpPayloadToDisk
-        {
-            get => this.Get<bool>("DumpPayloadToDisk");
-            set => this.Set("DumpPayloadToDisk", value);
-        }
+        public bool DumpSteamDrmpToDisk { get; set; }
 
-        /// <summary>
-        /// Gets or sets the dump SteamDRMP.dll to disk option value.
-        /// </summary>
-        public bool DumpSteamDrmpToDisk
-        {
-            get => this.Get<bool>("DumpSteamDrmpToDisk");
-            set => this.Set("DumpSteamDrmpToDisk", value);
-        }
+        public bool DontRealignSections { get; set; } = true;
 
-        /// <summary>
-        /// Gets or sets the use experimental features option value.
-        /// </summary>
-        public bool UseExperimentalFeatures
-        {
-            get => this.Get<bool>("UseExperimentalFeatures");
-            set => this.Set("UseExperimentalFeatures", value);
-        }
+        public bool ZeroDosStubData { get; set; } = true;
 
-        /// <summary>
-        /// Gets or sets the don't realign sections option value.
-        /// </summary>
-        public bool DontRealignSections
-        {
-            get => this.Get<bool>("DontRealignSections");
-            set => this.Set("DontRealignSections", value);
-        }
+        public bool RecalculateFileChecksum { get; set; }
 
-        /// <summary>
-        /// Gets or sets if the DOS stub data should be zeroed.
-        /// </summary>
-        public bool ZeroDosStubData
+        public SteamlessOptions Snapshot()
         {
-            get => this.Get<bool>("ZeroDosStubData");
-            set => this.Set("ZeroDosStubData", value);
-        }
-
-        /// <summary>
-        /// Gets or sets if the file checksum should be recalculated.
-        /// </summary>
-        public bool RecalculateFileChecksum
-        {
-            get => this.Get<bool>("RecalculateFileChecksum");
-            set => this.Set("RecalculateFileChecksum", value);
+            return (SteamlessOptions)this.MemberwiseClone();
         }
     }
 }

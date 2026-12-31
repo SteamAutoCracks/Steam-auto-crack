@@ -318,9 +318,6 @@
   <data name="UseCustomSaveLocation" xml:space="preserve">
     <value>Use Custom Save Location:</value>
   </data>
-  <data name="UseExperimentalFeatures" xml:space="preserve">
-    <value>Use Experimental Features</value>
-  </data>
   <data name="UseExperimentalVersionGoldbergEmulator" xml:space="preserve">
     <value>Use Experimental version Goldberg Emulator</value>
   </data>
@@ -371,5 +368,20 @@
   </data>
   <data name="EnableOnlyNotNthTime" xml:space="preserve">
     <value>Enable Only Not Nth Time</value>
+  </data>
+  <data name="GameFiles" xml:space="preserve">
+    <value>Game Files</value>
+  </data>
+  <data name="AllFiles" xml:space="preserve">
+    <value>All Files</value>
+  </data>
+  <data name="GameName" xml:space="preserve">
+    <value>Game Name</value>
+  </data>
+  <data name="GoldbergConfigExampleFolderMissing" xml:space="preserve">
+    <value>Goldberg Steam Emulator Config EXAMPLE folder missing.</value>
+  </data>
+  <data name="GoldbergConfigFolderNotExist" xml:space="preserve">
+    <value>Goldberg Steam Emulator config folder does not exist.</value>
   </data>
 </root>

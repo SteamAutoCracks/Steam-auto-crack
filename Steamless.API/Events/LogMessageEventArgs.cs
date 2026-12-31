@@ -1,4 +1,6 @@
-﻿/**
+﻿#nullable disable
+
+/**
  * Steamless - Copyright (c) 2015 - 2024 atom0s [atom0s@live.com]
  *
  * This work is licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.
@@ -29,34 +31,20 @@ namespace Steamless.API.Events
 
     public class LogMessageEventArgs : EventArgs
     {
-        /// <summary>
-        /// Default Constructor
-        /// </summary>
         public LogMessageEventArgs()
         {
             this.Message = string.Empty;
             this.MessageType = LogMessageType.Debug;
         }
 
-        /// <summary>
-        /// Overloaded Constructor
-        /// </summary>
-        /// <param name="msg"></param>
-        /// <param name="type"></param>
         public LogMessageEventArgs(string msg, LogMessageType type)
         {
             this.Message = msg;
             this.MessageType = type;
         }
 
-        /// <summary>
-        /// Gets or sets the message text.
-        /// </summary>
         public string Message { get; set; }
 
-        /// <summary>
-        /// Gets or sets the type of message.
-        /// </summary>
         public LogMessageType MessageType { get; set; }
     }
 }

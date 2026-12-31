@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Névjegy</value>
+  </data>
+  <data name="AccountName" xml:space="preserve">
+    <value>Fióknév:</value>
+  </data>
+  <data name="AppIDFinder" xml:space="preserve">
+    <value>AppID kereső</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>Alkalmazás neve:</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="CannotGetAppNameFromInputPath" xml:space="preserve">
+    <value>Nem kérhető le az alkalmazás neve a bemeneti útvonalból.</value>
+  </data>
+  <data name="CheckingAllGoldbergEmulatorFileExistsOrNot" xml:space="preserve">
+    <value>Goldberg emulátor fájljainak ellenőrzése...</value>
+  </data>
+  <data name="ClearLog" xml:space="preserve">
+    <value>Napló törlése</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="CreateCrackReadmeFile" xml:space="preserve">
+    <value>Crack Readme fájl létrehozása</value>
+  </data>
+  <data name="CurrentGoldbergSteamEmulatorVersion" xml:space="preserve">
+    <value>Jelenlegi Goldberg verzió: </value>
+  </data>
+  <data name="DisableNetworking" xml:space="preserve">
+    <value>Hálózat letiltása</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Letöltés</value>
+  </data>
+  <data name="EmptyAppIDPleaseSelectOneUsingAppIDFinder" xml:space="preserve">
+    <value>Üres AppID. Válasszon egyet az AppID keresővel.</value>
+  </data>
+  <data name="EnableDebugLog" xml:space="preserve">
+    <value>Hibakeresési napló engedélyezése</value>
+  </data>
+  <data name="EnableOverlay" xml:space="preserve">
+    <value>Átfedés engedélyezése</value>
+  </data>
+  <data name="ErrorWhenSelectingFile" xml:space="preserve">
+    <value>Hiba a fájl kiválasztásakor:</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Sikertelen</value>
+  </data>
+  <data name="FailedToCheckGoldbergEmulator" xml:space="preserve">
+    <value>A Goldberg emulátor ellenőrzése sikertelen.</value>
+  </data>
+  <data name="FailedToLoadAppListPleaseRestartSteamAutoCrackToTryAgain" xml:space="preserve">
+    <value>Alkalmazáslista betöltése sikertelen. Adja meg a Steam Web API kulcsot, és frissítse a listát a beállításokban.</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Fájl</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="ForceDownload" xml:space="preserve">
+    <value>Kényszerített letöltés</value>
+  </data>
+  <data name="ForceGenerateForEachSteam__api64Dll" xml:space="preserve">
+    <value>Kényszerített generálás minden steam__api(64).dll-hez</value>
+  </data>
+  <data name="ForceUpdateSteamAppList" xml:space="preserve">
+    <value>Steam alkalmazáslista kényszerített frissítése</value>
+  </data>
+  <data name="FuzzySearch" xml:space="preserve">
+    <value>Pontatlan keresés</value>
+  </data>
+  <data name="GenerateAchievementImages" xml:space="preserve">
+    <value>Teljesítményképek generálása</value>
+  </data>
+  <data name="GenerateSteamInterfacesFile" xml:space="preserve">
+    <value>Steam Interfaces fájl generálása</value>
+  </data>
+  <data name="GeneratorAPI" xml:space="preserve">
+    <value>Generátor API:</value>
+  </data>
+  <data name="GoldbergEmulatorFileIsMissingNDownloadGoldbergEmulator1" xml:space="preserve">
+    <value>Hiányzik a Goldberg emulátor fájlja.</value>
+  </data>
+  <data name="GoldbergEmulatorFileIsMissingNDownloadGoldbergEmulator2" xml:space="preserve">
+    <value>Letölti a Goldberg emulátort?</value>
+  </data>
+  <data name="KeepBindSection" xml:space="preserve">
+    <value>.bind szakasz megtartása</value>
+  </data>
+  <data name="KeepDOSStubData" xml:space="preserve">
+    <value>DOS Stub adatok megtartása</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Nyelv:</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Szint</value>
+  </data>
+  <data name="ListenPort" xml:space="preserve">
+    <value>Figyelési port:</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Betöltés...</value>
+  </data>
+  <data name="Log" xml:space="preserve">
+    <value>Napló</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>Üzenet</value>
+  </data>
+  <data name="OfflineMode" xml:space="preserve">
+    <value>Offline mód</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="OpenConfigFolder" xml:space="preserve">
+    <value>Konfigurációs mappa megnyitása</value>
+  </data>
+  <data name="OpenExampleConfig" xml:space="preserve">
+    <value>Példakonfiguráció megnyitása</value>
+  </data>
+  <data name="OrGetSteamAppIDOn" xml:space="preserve">
+    <value>Vagy keressen Steam AppID-t itt:</value>
+  </data>
+  <data name="OutputLogToFile" xml:space="preserve">
+    <value>Napló mentése fájlba</value>
+  </data>
+  <data name="OutputPath" xml:space="preserve">
+    <value>Kimeneti útvonal:</value>
+  </data>
+  <data name="PackFileWithZipArchive" xml:space="preserve">
+    <value>Fájl csomagolása Zip archívumba</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Útvonal: </value>
+  </data>
+  <data name="RealignSections" xml:space="preserve">
+    <value>Szakaszok újrarendezése</value>
+  </data>
+  <data name="RecalculateFileChecksum" xml:space="preserve">
+    <value>Ellenőrzőösszeg újraszámítása</value>
+  </data>
+  <data name="RestoreToDefaultConfig" xml:space="preserve">
+    <value>Alapértelmezett konfiguráció visszaállítása</value>
+  </data>
+  <data name="SaveConfigFile" xml:space="preserve">
+    <value>Konfigurációs fájl mentése</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Keresés</value>
+  </data>
+  <data name="Searching" xml:space="preserve">
+    <value>Keresés...</value>
+  </data>
+  <data name="SelectFolderOrFile" xml:space="preserve">
+    <value>Mappa vagy fájl kiválasztása?</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Forrás</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="SteamAppID" xml:space="preserve">
+    <value>Steam AppID:</value>
+  </data>
+  <data name="SteamGameAutomaticCracker" xml:space="preserve">
+    <value>Automatikus Steam játék cracker</value>
+  </data>
+  <data name="SteamID" xml:space="preserve">
+    <value>Steam ID:</value>
+  </data>
+  <data name="SteamWebAPIKey" xml:space="preserve">
+    <value>Steam Web API kulcs:</value>
+  </data>
+  <data name="SteamWebAPIAccessToken" xml:space="preserve">
+    <value>Steam Web API hozzáférési token:</value>
+  </data>
+  <data name="UpdateDownload" xml:space="preserve">
+    <value>Frissítés/Letöltés</value>
+  </data>
+  <data name="UseCustomBroadcastIP" xml:space="preserve">
+    <value>Egyéni szórási IP:</value>
+  </data>
+  <data name="UseCustomSaveLocation" xml:space="preserve">
+    <value>Egyéni mentési hely:</value>
+  </data>
+  <data name="UseExperimentalVersionGoldbergEmulator" xml:space="preserve">
+    <value>Kísérleti Goldberg emulátor használata</value>
+  </data>
+  <data name="UseSteamWebAppList" xml:space="preserve">
+    <value>Steam Web alkalmazáslista használata</value>
+  </data>
+  <data name="_1GenerateGoldbergSteamEmulatorGameInfo" xml:space="preserve">
+    <value>1. Goldberg Steam Emulator játékadatok generálása</value>
+  </data>
+  <data name="_2GenerateGoldbergSteamEmulatorConfiguration" xml:space="preserve">
+    <value>2. Goldberg Steam Emulator konfiguráció generálása</value>
+  </data>
+  <data name="_3UnpackSteamStub" xml:space="preserve">
+    <value>3. SteamStub kicsomagolása</value>
+  </data>
+  <data name="_4ApplyGoldbergSteamEmulator" xml:space="preserve">
+    <value>4. Goldberg Steam Emulator alkalmazása</value>
+  </data>
+  <data name="_5GenerateCrackOnlyFiles" xml:space="preserve">
+    <value>5. Csak crack fájlok generálása</value>
+  </data>
+  <data name="_6RestoreCrack" xml:space="preserve">
+    <value>6. Crack visszaállítása</value>
+  </data>
+  <data name="SteamAPICheckBypassDLL" xml:space="preserve">
+    <value>SteamAPICheckBypass DLL:</value>
+  </data>
+  <data name="NthTime" xml:space="preserve">
+    <value>N-edik alkalom:</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="SteamAPICheckBypassMode" xml:space="preserve">
+    <value>SteamAPICheckBypass mód:</value>
+  </data>
+  <data name="Ticket" xml:space="preserve">
+    <value>Jegy:</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Letiltva</value>
+  </data>
+  <data name="EnableAllTime" xml:space="preserve">
+    <value>Mindig aktív</value>
+  </data>
+  <data name="EnableOnlyNthTime" xml:space="preserve">
+    <value>Csak az N-edik alkalommal</value>
+  </data>
+  <data name="EnableOnlyNotNthTime" xml:space="preserve">
+    <value>Kivéve az N-edik alkalommal</value>
+  </data>
+  <data name="GameFiles" xml:space="preserve">
+    <value>Játékfájlok</value>
+  </data>
+  <data name="AllFiles" xml:space="preserve">
+    <value>Minden fájl</value>
+  </data>
+  <data name="GameName" xml:space="preserve">
+    <value>Játék neve</value>
+  </data>
+  <data name="GoldbergConfigExampleFolderMissing" xml:space="preserve">
+    <value>Hiányzik a Goldberg Steam Emulator konfigurációs EXAMPLE mappa.</value>
+  </data>
+  <data name="GoldbergConfigFolderNotExist" xml:space="preserve">
+    <value>A Goldberg Steam Emulator konfigurációs mappa nem létezik.</value>
+  </data>
+</root>
