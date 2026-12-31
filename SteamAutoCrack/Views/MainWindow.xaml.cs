@@ -178,7 +178,7 @@ public partial class MainWindow
     public MainWindow()
     {
         if (Config.SaveCrackConfig) Config.LoadConfig();
-        Thread.CurrentThread.CurrentUICulture = CultureInfo.CreateSpecificCulture(Config.GetLanguage());
+        Thread.CurrentThread.CurrentUICulture = new CultureInfo(Config.GetLanguage());
         InitializeComponent();
 #pragma warning disable WPF0001
         var useLightTheme = Registry.GetValue(
@@ -209,10 +209,11 @@ public partial class MainWindow
         viewModel.StartBtnString = Properties.Resources.Start;
         Config.OnLanguageChanged += newLanguage =>
         {
-            var culture = CultureInfo.CreateSpecificCulture(Config.GetLanguage());
+            var culture = new CultureInfo(Config.GetLanguage());
             Thread.CurrentThread.CurrentUICulture = culture;
+            // Must be set before Properties.Resources.Culture so Antelcat.I18N detects the change and notifies bindings.
+            I18NExtension.Culture = culture;
             Properties.Resources.Culture = culture;
-            I18NExtension.Culture = new CultureInfo(Config.GetLanguage());
             viewModel.StartBtnString = Properties.Resources.Start;
         };
         Loaded += MainWindow_Loaded;
