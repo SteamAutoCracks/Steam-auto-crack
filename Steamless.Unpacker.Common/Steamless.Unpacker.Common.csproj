@@ -8,13 +8,13 @@
     <RootNamespace>Steamless.Unpacker.Common</RootNamespace>
     <AssemblyName>Steamless.Unpacker.Common</AssemblyName>
     <Description>SteamStub handling shared by the Steamless unpacker plugins</Description>
-    <Platforms>x86</Platforms>
+    <Platforms>x86;x64</Platforms>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
-    <OutputPath>..\Steamless\bin\x86\Debug\Plugins\</OutputPath>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <OutputPath>..\Steamless\bin\$(Platform)\Debug\Plugins\</OutputPath>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
-    <OutputPath>..\Steamless\bin\x86\Release\Plugins\</OutputPath>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <OutputPath>..\Steamless\bin\$(Platform)\Release\Plugins\</OutputPath>
   </PropertyGroup>
 
   <ItemGroup>
