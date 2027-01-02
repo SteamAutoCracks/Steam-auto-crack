@@ -38,7 +38,7 @@ Latest Version 3.0 Using .Net 10.0.
 ## Build
 
 * Build with Visual Studio 2022.
-* Both `x86` and `x64` platforms are supported: select the platform in the solution, or build with `dotnet build -p:Platform=x64` and publish with the matching `-r win-x64` / `-r win-x86` runtime identifier.
+* Both `x86` and `x64` platforms are supported: select the platform in the solution, or build with `dotnet build -p:Platform=x64` and publish with the matching `-r win-x64` / `-r win-x86` runtime identifier (`-p:Platform` and `-r` must agree).
 * The published app is framework-dependent, so it needs the .NET 10.0 Desktop Runtime of the **same architecture** as the build (`x86` build needs the x86 runtime, `x64` build needs the x64 runtime).
 
 ## Usage
